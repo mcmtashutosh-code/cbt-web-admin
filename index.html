@@ -15,7 +15,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ew+AzFerOdiAJJimpdimVW/sRj6s2XDiYvC8v0ytkgI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dxJBIy7wFXvNM6UJxyYrUybHFD6hwDH1ygJrsxZmblc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Admin Dashboard — Dhyeodaya</title>
 <link rel="manifest" href="manifest-admin.json">
@@ -1528,10 +1528,10 @@ function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace
 /* ---------------- NEW VERSION CHECK ----------------
    "Refresh" reloads data only. When a new file is uploaded to GitHub, this
    notices it (by APP_VERSION) and offers to load the new version. */
-const APP_VERSION = '2026-11-12.6';
+const APP_VERSION = '2026-11-19.1';
 /* What's new: shown in the update banner, and once after the app updates. Newest first, keep a few.
    Add an entry here with every new APP_VERSION. */
-const APP_NOTES = /*NOTES*/[{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
+const APP_NOTES = /*NOTES*/[{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Live test results now show each student's percentile (in the list, the PDF merit list, the Excel export and old exams), plus the highest and average percentile. Only submitted students are counted; equal marks get the same percentile."]},{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
 const WN_KEY = 'dy_seen_version_admin';
 let updNewNotes = [];
 function wnParse(text){
@@ -3028,8 +3028,8 @@ document.getElementById('hist-list').addEventListener('click', async (e) => {
     histRows = r.rows || []; histConfig = r.config || null;
     if (!histRows.length){ rowsEl.innerHTML = '<div class="empty-state">No results for this exam.</div>'; return; }
     rowsEl.innerHTML = '<div style="overflow-x:auto;"><table class="hist-tbl">' +
-      '<tr><th>#</th><th class="l">Name</th><th>Mobile</th><th>Correct</th><th>Wrong</th><th>Marks</th><th>Result</th><th></th></tr>' +
-      histRows.map((x, i) => `<tr><td>${i + 1}</td><td class="l">${esc(x.name || '')}</td><td>${esc(maskMobileShare(x.mobile))}</td><td>${x.correct ?? 0}</td><td>${x.wrong ?? 0}</td><td><b>${x.final_marks ?? 0}</b></td><td style="color:${x.exam_status === 'PASS' ? '#5dcaa5' : '#ff8a7d'}; font-weight:700;">${esc(x.exam_status || '')}</td><td><button class="btn btn-danger btn-sm hist-del" data-idx="${i}" title="Delete this result">🗑</button></td></tr>`).join('') +
+      '<tr><th>#</th><th class="l">Name</th><th>Mobile</th><th>Correct</th><th>Wrong</th><th>Marks</th><th>Percentile</th><th>Result</th><th></th></tr>' +
+      ((hp => histRows.map((x, i) => `<tr><td>${i + 1}</td><td class="l">${esc(x.name || '')}</td><td>${esc(maskMobileShare(x.mobile))}</td><td>${x.correct ?? 0}</td><td>${x.wrong ?? 0}</td><td><b>${x.final_marks ?? 0}</b></td><td>${fmtPctl(hp.get(x))}</td><td style="color:${x.exam_status === 'PASS' ? '#5dcaa5' : '#ff8a7d'}; font-weight:700;">${esc(x.exam_status || '')}</td><td><button class="btn btn-danger btn-sm hist-del" data-idx="${i}" title="Delete this result">🗑</button></td></tr>`).join(''))(examPercentiles(histRows))) +
       '</table></div>';
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }catch(err){ rowsEl.innerHTML = '<div class="empty-state">Connection error.</div>'; }
@@ -4235,6 +4235,7 @@ document.getElementById('btn-export-exam-pdf').addEventListener('click', async (
                  || (b.r.correct || 0) - (a.r.correct || 0)
                  || String(a.r.name || '').localeCompare(String(b.r.name || '')));
   let rank = 0, prevMarks = null;
+  const pctl = examPercentiles(rows), pctlSum = percentileSummary(pctl);
   const tTaken = r => fmtTaken(r.time_taken_seconds);
   const rowsHtml = list.map((x, i) => {
     const marks = Number(x.r.final_marks) || 0;
@@ -4246,7 +4247,7 @@ document.getElementById('btn-export-exam-pdf').addEventListener('click', async (
     return `<tr>
       <td class="c">${rank}</td><td>${esc(x.r.name || '')}</td><td class="c mono">${esc(maskMobileShare(x.r.mobile))}</td>
       <td class="c">${c}</td><td class="c">${w}</td><td class="c">${na}</td><td class="c b">${fmtM(marks)}</td>
-      <td class="c">${x.pct.toFixed(1)}%</td><td class="c b ${x.status === 'PASS' ? 'pass' : 'fail'}">${x.status}</td>
+      <td class="c">${x.pct.toFixed(1)}%</td><td class="c">${fmtPctl(pctl.get(x.r))}</td><td class="c b ${x.status === 'PASS' ? 'pass' : 'fail'}">${x.status}</td>
       <td class="c">${tTaken(x.r)}</td>${isHistory ? '' : `<td class="c">${tab || fs ? tab + ' / ' + fs : '-'}</td>`}</tr>`;
   }).join('');
 
@@ -4271,7 +4272,7 @@ document.getElementById('btn-export-exam-pdf').addEventListener('click', async (
       body { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; color: #1b2a41; margin: 0; }
       h1 { font-size: 22px; margin: 0; text-align: center; color: #1b2a41; }
       .meta { text-align: center; font-size: 11.5px; color: #4a5568; margin: 4px 0 10px; }
-      .tiles { display: grid; grid-template-columns: repeat(8, 1fr); border: 1px solid #c9d2df; border-radius: 4px; margin-bottom: 12px; }
+      .tiles { display: grid; grid-template-columns: repeat(10, 1fr); border: 1px solid #c9d2df; border-radius: 4px; margin-bottom: 12px; }
       .tile { text-align: center; padding: 5px 4px 6px; border-right: 1px solid #dfe5ee; }
       .tile:last-child { border-right: 0; }
       .tile span { display: block; font-size: 10px; color: #5a6878; border-bottom: 1px solid #e6ebf2; padding-bottom: 3px; margin-bottom: 4px; }
@@ -4293,13 +4294,15 @@ document.getElementById('btn-export-exam-pdf').addEventListener('click', async (
         ${tile('Appeared (submitted)', list.length)}${tile('Passed', passCount, 'g')}${tile('Failed', list.length - passCount, 'r')}
         ${tile('Pass %', (list.length ? Math.round(passCount * 1000 / list.length) / 10 : 0).toFixed(1) + '%')}
         ${tile('Highest', fmtM(Math.max(...marksArr)) + '/' + fmtM(maxMarks))}${tile('Average', (Math.round(avg * 10) / 10).toFixed(1))}
-        ${tile('Lowest', fmtM(Math.min(...marksArr)) + '/' + fmtM(maxMarks))}${tile('Not submitted', isHistory ? '–' : notSubmitted.length)}
+        ${tile('Lowest', fmtM(Math.min(...marksArr)) + '/' + fmtM(maxMarks))}
+        ${tile('Highest percentile', fmtPctl(pctlSum.high))}${tile('Average percentile', fmtPctl(pctlSum.avg))}
+        ${tile('Not submitted', isHistory ? '–' : notSubmitted.length)}
       </div>
       <h2>Merit list</h2>
-      <table><thead><tr><th>Rank</th><th>Name</th><th>Mobile</th><th>Correct</th><th>Wrong</th><th>Not<br>attempted</th><th>Marks<br>(/${fmtM(maxMarks)})</th><th>%</th><th>Result</th><th>Time<br>taken</th>${isHistory ? '' : '<th>Tab sw. /<br>FS exits</th>'}</tr></thead>
+      <table><thead><tr><th>Rank</th><th>Name</th><th>Mobile</th><th>Correct</th><th>Wrong</th><th>Not<br>attempted</th><th>Marks<br>(/${fmtM(maxMarks)})</th><th>%</th><th>Percentile</th><th>Result</th><th>Time<br>taken</th>${isHistory ? '' : '<th>Tab sw. /<br>FS exits</th>'}</tr></thead>
         <tbody>${rowsHtml}</tbody></table>
       ${nsHtml}
-      <div class="foot">Rank is by marks; equal marks share the same rank. 'Not attempted' = ${totalQ} − correct − wrong.${isHistory ? '' : ' Tab sw. / FS exits = tab switches / fullscreen exits recorded during the test.'}
+      <div class="foot">Rank is by marks; equal marks share the same rank. Percentile = students with marks equal to or below yours ÷ students who submitted × 100 (not-submitted students are not counted; equal marks share the same percentile). 'Not attempted' = ${totalQ} − correct − wrong.${isHistory ? '' : ' Tab sw. / FS exits = tab switches / fullscreen exits recorded during the test.'}
         Mobile numbers are partly hidden to protect student privacy. Generated on ${esc(genStr)} from the ${esc(inst)} admin panel.</div>
     </body></html>`;
   const frame = document.createElement('iframe');
@@ -4326,10 +4329,11 @@ document.getElementById('btn-export-exam-results').addEventListener('click', asy
     const sheet = workbook.addWorksheet('Results');
     sheet.columns = [
       { width: 16 }, { width: 24 }, { width: 15 }, { width: 11 },
-      { width: 11 }, { width: 17 }, { width: 14 }, { width: 15 }
+      { width: 11 }, { width: 17 }, { width: 14 }, { width: 13 }, { width: 15 }
     ];
+    const pctl = examPercentiles(lastExamResultsRows), pctlSum = percentileSummary(pctl);
 
-    sheet.mergeCells('A1:H1');
+    sheet.mergeCells('A1:I1');
     const titleCell = sheet.getCell('A1');
     titleCell.value = exportTitle ? `${exportTitle} — Examination Results` : 'Examination Results Report';
     titleCell.font = { bold: true, size: 16, color: { argb: 'FFFFFFFF' } };
@@ -4337,7 +4341,7 @@ document.getElementById('btn-export-exam-results').addEventListener('click', asy
     titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
     sheet.getRow(1).height = 32;
 
-    sheet.mergeCells('A2:H2');
+    sheet.mergeCells('A2:I2');
     const genCell = sheet.getCell('A2');
     const now = new Date();
     const pad = n => String(n).padStart(2, '0');
@@ -4347,7 +4351,7 @@ document.getElementById('btn-export-exam-results').addEventListener('click', asy
     genCell.alignment = { horizontal: 'center' };
 
     const headerRow = sheet.getRow(3);
-    headerRow.values = ['Mobile No.', 'Student Name', 'Total Questions', '✓ Correct', '✗ Wrong', 'Marks Obtained', 'Percentage %', 'Result Status'];
+    headerRow.values = ['Mobile No.', 'Student Name', 'Total Questions', '✓ Correct', '✗ Wrong', 'Marks Obtained', 'Percentage %', 'Percentile', 'Result Status'];
     headerRow.font = { bold: true };
     headerRow.eachCell(cell => {
       cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD9E2F3' } };
@@ -4361,7 +4365,7 @@ document.getElementById('btn-export-exam-results').addEventListener('click', asy
       const { pct, status } = computeExamStatus(row);
       if (status === 'PASS') passCount++; else failCount++;
       const r = sheet.getRow(rowIdx);
-      r.values = [maskMobileShare(row.mobile), row.name, row.total_q || 0, row.correct || 0, row.wrong || 0, row.final_marks || 0, `${pct}%`, status];
+      r.values = [maskMobileShare(row.mobile), row.name, row.total_q || 0, row.correct || 0, row.wrong || 0, row.final_marks || 0, `${pct}%`, fmtPctl(pctl.get(row)), status];
       const fillColor = status === 'PASS' ? 'FFE9F7EC' : 'FFFCEAEA';
       r.eachCell(cell => { cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: fillColor } }; });
       r.getCell(1).alignment = { horizontal: 'center' };
@@ -4370,16 +4374,17 @@ document.getElementById('btn-export-exam-results').addEventListener('click', asy
       r.getCell(5).alignment = { horizontal: 'center' };
       r.getCell(6).alignment = { horizontal: 'center' };
       r.getCell(7).alignment = { horizontal: 'center' };
-      const statusCell = r.getCell(8);
+      r.getCell(8).alignment = { horizontal: 'center' };
+      const statusCell = r.getCell(9);
       statusCell.font = { bold: true, color: { argb: status === 'PASS' ? 'FF1E8449' : 'FFC0392B' } };
       statusCell.alignment = { horizontal: 'center' };
       rowIdx++;
     });
 
     rowIdx++;
-    sheet.mergeCells(`A${rowIdx}:H${rowIdx}`);
+    sheet.mergeCells(`A${rowIdx}:I${rowIdx}`);
     const footerCell = sheet.getCell(`A${rowIdx}`);
-    footerCell.value = `Total Submitted: ${lastExamResultsRows.length}    |    PASS: ${passCount}    |    FAIL: ${failCount}    |    Mobile numbers are partially hidden for privacy`;
+    footerCell.value = `Total Submitted: ${lastExamResultsRows.length}    |    PASS: ${passCount}    |    FAIL: ${failCount}    |    Highest percentile: ${fmtPctl(pctlSum.high)}    |    Average percentile: ${fmtPctl(pctlSum.avg)}    |    Mobile numbers are partially hidden for privacy`;
     footerCell.font = { bold: true };
     footerCell.alignment = { horizontal: 'center' };
     footerCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F4F9' } };
@@ -4400,6 +4405,25 @@ document.getElementById('btn-export-exam-results').addEventListener('click', asy
     toast('Unable to export results.', 'err');
   }
 });
+
+/* Percentile of each submitted result:
+   (students with marks equal to or below yours ÷ students who submitted) × 100.
+   Only submitted results are passed in (exam_results); equal marks get the same percentile;
+   the top scorer gets 100; works for any count (1 student = 100), zero and negative marks. */
+function examPercentiles(rows){
+  const key = v => Math.round((Number(v) || 0) * 100);             // marks to 2 decimals, avoids float noise
+  const marks = (rows || []).map(r => key(r.final_marks)).sort((a, b) => a - b);
+  const n = marks.length, out = new Map();
+  if (!n) return out;
+  const atOrBelow = m => { let lo = 0, hi = n; while (lo < hi){ const mid = (lo + hi) >> 1; if (marks[mid] <= m) lo = mid + 1; else hi = mid; } return lo; };
+  (rows || []).forEach(r => out.set(r, atOrBelow(key(r.final_marks)) * 100 / n));
+  return out;
+}
+const fmtPctl = p => (Math.round(p * 100) / 100).toFixed(2) + '%';
+function percentileSummary(pm){
+  const v = [...pm.values()];
+  return v.length ? { high: Math.max(...v), avg: v.reduce((t, x) => t + x, 0) / v.length } : { high: 0, avg: 0 };
+}
 
 function computeExamStatus(row){
   const totalQ = row.total_q || 0;
@@ -4426,6 +4450,7 @@ function renderExamResults(rows){
     return;
   }
   let passCount = 0, failCount = 0;
+  const pctl = examPercentiles(rows), pctlSum = percentileSummary(pctl);
   const cards = rows.map(row => {
     const { pct, status } = computeExamStatus(row);
     if (status === 'PASS') passCount++; else failCount++;
@@ -4436,7 +4461,7 @@ function renderExamResults(rows){
           <div class="res-name">${esc(row.name)}</div>
           <span class="res-pill ${status === 'PASS' ? 'res-pass' : 'res-fail'}">${status}</span>
         </div>
-        <div class="res-meta">ID: ${esc(maskMobile(row.mobile))} · ${row.total_q || 0} Q · ✔ ${row.correct || 0} · ✘ ${row.wrong || 0} · Marks: ${row.final_marks || 0} (${pct}%)${row.time_taken_seconds != null ? ' · Time: ' + fmtTaken(row.time_taken_seconds) : ''}${dt ? ' · '+esc(dt) : ''}</div>
+        <div class="res-meta">ID: ${esc(maskMobile(row.mobile))} · ${row.total_q || 0} Q · ✔ ${row.correct || 0} · ✘ ${row.wrong || 0} · Marks: ${row.final_marks || 0} (${pct}%) · Percentile: ${fmtPctl(pctl.get(row))}${row.time_taken_seconds != null ? ' · Time: ' + fmtTaken(row.time_taken_seconds) : ''}${dt ? ' · '+esc(dt) : ''}</div>
         <div class="res-actions"><button class="btn btn-danger btn-sm btn-del-result" data-mobile="${esc(row.mobile)}">Delete</button></div>
       </div>`;
   }).join('');
@@ -4444,7 +4469,9 @@ function renderExamResults(rows){
   statBar.innerHTML = `
     <div class="stat-box"><div class="sv">${rows.length}</div><div class="sk">Total</div></div>
     <div class="stat-box"><div class="sv" style="color:var(--success)">${passCount}</div><div class="sk">Pass</div></div>
-    <div class="stat-box"><div class="sv" style="color:var(--danger)">${failCount}</div><div class="sk">Fail</div></div>`;
+    <div class="stat-box"><div class="sv" style="color:var(--danger)">${failCount}</div><div class="sk">Fail</div></div>
+    <div class="stat-box"><div class="sv">${fmtPctl(pctlSum.high)}</div><div class="sk">Highest percentile</div></div>
+    <div class="stat-box"><div class="sv">${fmtPctl(pctlSum.avg)}</div><div class="sk">Average percentile</div></div>`;
   listEl.innerHTML = cards;
 
   listEl.querySelectorAll('.btn-del-result').forEach(btn => {
