@@ -15,7 +15,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bqKpgIwW62JaKO7LLA7ssR37BI1uppKzZCodHlbnA88='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-raPG15aTF7BDtBkgPaYFmRP9o6UHp5SMjBgBBCZ4fhc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Admin Dashboard — Dhyeodaya</title>
 <link rel="manifest" href="manifest-admin.json">
@@ -284,6 +284,44 @@
   .att-tbl .num{text-align:center;}
   .att-chk{display:flex; gap:8px; align-items:center; font-size:13px; margin:6px 0; cursor:pointer;}
   .att-chk input{width:auto; margin:0;}
+  .pl-box{border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; margin-bottom:12px; background:var(--card);}
+  .pl-tpls{display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px;}
+  .pl-tpls button{width:auto !important; margin:0 !important; padding:7px 11px !important; font-size:12px; border-radius:999px; border:1px solid var(--line-soft); background:var(--field); color:var(--text); cursor:pointer;}
+  .pl-tpls button:hover{border-color:var(--accent);}
+  .pl-q{border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; margin-bottom:10px; background:var(--card);}
+  .pl-q-top{display:flex; gap:8px; align-items:center; margin-bottom:6px;}
+  .pl-q-top b{font-size:12px; color:var(--text-dim); white-space:nowrap;}
+  .pl-q-top select{width:auto; margin:0;}
+  .pl-q-top .sp{flex:1;}
+  .pl-q-top button{width:30px !important; height:30px; padding:0 !important; margin:0 !important; border-radius:7px; border:1px solid var(--line-soft); background:var(--field); color:var(--text-dim); cursor:pointer;}
+  .pl-q textarea{min-height:70px; font-size:13px; line-height:1.5; resize:vertical;}
+  .pl-q .hint{font-size:11.5px; color:var(--text-dim); margin:-4px 0 6px;}
+  .pl-item{border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:var(--card); cursor:pointer;}
+  .pl-item:hover{border-color:var(--accent);}
+  .pl-item .t{font-weight:700; font-size:14px;} .pl-item .m{font-size:12px; color:var(--text-dim); margin-top:3px;}
+  .pl-st{font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; margin-left:6px; color:#fff; vertical-align:2px;}
+  .pl-st.draft{background:#7f8c8d;} .pl-st.active{background:#16a085;} .pl-st.closed{background:#34495e;}
+  .pl-tag{font-size:10.5px; padding:1px 7px; border-radius:999px; border:1px solid var(--line-soft); color:var(--text-dim); margin-left:4px;}
+  .pl-prog{height:8px; border-radius:99px; background:var(--field); overflow:hidden; margin:6px 0 2px;}
+  .pl-prog > i{display:block; height:100%; background:#16a085;}
+  .pl-res{border:1px solid var(--line-soft); border-radius:12px; padding:12px; margin-bottom:10px; background:var(--card);}
+  .pl-res h4{margin:0 0 2px; font-size:14px;} .pl-res .sub{font-size:11.5px; color:var(--text-dim); margin-bottom:8px;}
+  .pl-bar{display:grid; grid-template-columns:minmax(90px, 34%) 1fr 74px; gap:8px; align-items:center; font-size:12.5px; margin:5px 0;}
+  .pl-bar .lb{overflow:hidden; text-overflow:ellipsis;}
+  .pl-bar .tr{height:16px; border-radius:6px; background:var(--field); overflow:hidden;}
+  .pl-bar .tr > i{display:block; height:100%; border-radius:6px; background:var(--accent);}
+  .pl-bar.top .tr > i{background:#16a085;}
+  .pl-bar .v{text-align:right; color:var(--text-dim); font-variant-numeric:tabular-nums;}
+  .pl-avg{font-size:28px; font-weight:800; color:#d4a000;} .pl-avg small{font-size:13px; color:var(--text-dim); font-weight:600;}
+  .pl-texts{max-height:260px; overflow:auto; display:flex; flex-direction:column; gap:6px;}
+  .pl-texts div{font-size:13px; background:var(--field); border-radius:8px; padding:7px 10px;}
+  .pl-actions{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 12px;}
+  .pl-modal{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:9000; display:flex; align-items:flex-start; justify-content:center; padding:24px 12px; overflow:auto;}
+  .pl-modal-card{background:var(--card); border:1px solid var(--line-soft); border-radius:14px; padding:14px; width:100%; max-width:520px;}
+  .pl-fq{margin:12px 0;} .pl-fq .qt{font-weight:700; font-size:14px; margin-bottom:6px;} .pl-fq .qt small{font-weight:500; color:var(--text-dim);}
+  .pl-fo{display:flex; gap:8px; align-items:center; border:1px solid var(--line-soft); border-radius:10px; padding:9px 11px; margin:5px 0; font-size:13.5px; background:var(--field);}
+  .pl-fo input{width:auto; margin:0;}
+  .pl-stars{display:flex; gap:6px;} .pl-stars span{font-size:28px; color:var(--line); cursor:default;}
   .tabs{display:flex; gap:6px; margin:14px 0; background:var(--field-2); padding:5px; border-radius:11px;}
   .tab{flex:1; text-align:center; padding:9px 6px; border-radius:8px; font-size:12px; font-weight:600; color:var(--text-dim); cursor:pointer;}
   .tab.active{background:var(--accent); color:#04182b;}
@@ -518,6 +556,11 @@
         <div class="mi">🗓</div>
         <div class="mt">Attendance</div>
         <div class="ms">Mark attendance, QR check-in and reports</div>
+      </div>
+      <div class="menu-card" id="menu-polls">
+        <div class="mi">📊</div>
+        <div class="mt">Polls &amp; feedback</div>
+        <div class="ms">Class feedback and quick polls, with graphs</div>
       </div>
       <div class="menu-card" id="menu-report">
         <div class="mi">📄</div>
@@ -1071,6 +1114,58 @@
       <div class="ctab-panel" id="apanel-settings">
         <div id="att-set"></div>
       </div>
+    </div>
+  </div>
+  <div class="view" id="view-polls">
+    <div class="section-title">📊 Polls &amp; feedback</div>
+    <div class="section-sub">Ask students how a class went, what they understood and where they need help. See the answers as graphs.</div>
+
+    <div id="pl-list-panel">
+      <button class="btn btn-primary btn-sm" id="pl-new" type="button" style="width:auto; margin-bottom:12px;">➕ New poll</button>
+      <div id="pl-list"><div class="spin"></div></div>
+    </div>
+
+    <div id="pl-edit-panel" style="display:none;">
+      <button class="btn btn-ghost btn-sm" id="pl-edit-back" type="button" style="width:auto; margin-bottom:10px;">← All polls</button>
+      <div class="pl-box">
+        <label class="field-label">Start from a template</label>
+        <div class="pl-tpls" id="pl-tpls"></div>
+        <label class="field-label">Title *</label>
+        <input id="pl-title" maxlength="120" placeholder="e.g. Class feedback — Maths, 2 Dec">
+        <label class="field-label">Message to students (optional)</label>
+        <input id="pl-desc" maxlength="300" placeholder="e.g. Your answers help us teach better. It takes 30 seconds.">
+      </div>
+      <div id="pl-qs"></div>
+      <button class="btn btn-ghost btn-sm" id="pl-addq" type="button" style="width:auto; margin:4px 0 14px;">➕ Add question</button>
+      <div class="pl-box">
+        <label class="field-label">Who answers</label>
+        <div id="pl-groups" class="att-groups"></div>
+        <label class="att-chk"><input type="checkbox" id="pl-anon" checked> <span><b>Anonymous</b> (recommended): you see totals and who has not answered yet, never who answered what. Students answer more honestly.</span></label>
+        <label class="att-chk"><input type="checkbox" id="pl-mand" checked> <span><b>Compulsory</b>: while the poll is running, students must answer it before using the app (never during a test or practice).</span></label>
+        <label class="field-label">Close automatically at (optional)</label>
+        <input type="datetime-local" id="pl-close" style="max-width:260px;">
+      </div>
+      <div class="att-err" id="pl-err"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" id="pl-preview" type="button" style="width:auto;">👁 Preview</button>
+        <button class="btn btn-ghost btn-sm" id="pl-save" type="button" style="width:auto;">💾 Save as draft</button>
+        <button class="btn btn-primary btn-sm" id="pl-save-start" type="button" style="width:auto;">▶ Save and start now</button>
+      </div>
+    </div>
+
+    <div id="pl-view-panel" style="display:none;">
+      <button class="btn btn-ghost btn-sm" id="pl-view-back" type="button" style="width:auto; margin-bottom:10px;">← All polls</button>
+      <div id="pl-view"></div>
+    </div>
+  </div>
+
+  <div class="pl-modal" id="pl-prev-modal" style="display:none;">
+    <div class="pl-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <b style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.06em;">Preview — what students see</b>
+        <button class="btn btn-ghost btn-sm" id="pl-prev-close" type="button" style="width:auto;">✕ Close</button>
+      </div>
+      <div id="pl-prev-body"></div>
     </div>
   </div>
   <div class="view" id="view-messages">
@@ -1681,10 +1776,10 @@ function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace
 /* ---------------- NEW VERSION CHECK ----------------
    "Refresh" reloads data only. When a new file is uploaded to GitHub, this
    notices it (by APP_VERSION) and offers to load the new version. */
-const APP_VERSION = '2026-12-02.2';
+const APP_VERSION = '2026-12-02.3';
 /* What's new: shown in the update banner, and once after the app updates. Newest first, keep a few.
    Add an entry here with every new APP_VERSION. */
-const APP_NOTES = /*NOTES*/[{"v": "2026-12-02.2", "date": "2 Dec 2026", "items": ["Attendance: new class can be for All students of the institute, or for chosen classes. Classes written in capital or small letters (BCA / Bca / bca) now show as one."]},{"v": "2026-12-02.1", "date": "2 Dec 2026", "items": ["New 🗓 Attendance (when switched on for your institute): create a class, mark Present / Absent / Leave, open QR / code check-in for students, and see a report with Excel export."]},{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["Student records: topic analysis for each student (subject → topics, Strong / Average / Weak) and for the whole class, showing which topics have weak students and who they are, with Excel export."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Live test results now show each student's percentile (in the list, the PDF merit list, the Excel export and old exams), plus the highest and average percentile. Only submitted students are counted; equal marks get the same percentile."]},{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
+const APP_NOTES = /*NOTES*/[{"v": "2026-12-02.3", "date": "2 Dec 2026", "items": ["New 📊 Polls & feedback: ask students about a class (ready templates such as Class feedback and Difficult topics), make it compulsory while it runs, see the answers as graphs, and after closing show the result graphs to students (totals only). Anonymous by default."]},{"v": "2026-12-02.2", "date": "2 Dec 2026", "items": ["Attendance: new class can be for All students of the institute, or for chosen classes. Classes written in capital or small letters (BCA / Bca / bca) now show as one."]},{"v": "2026-12-02.1", "date": "2 Dec 2026", "items": ["New 🗓 Attendance (when switched on for your institute): create a class, mark Present / Absent / Leave, open QR / code check-in for students, and see a report with Excel export."]},{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["Student records: topic analysis for each student (subject → topics, Strong / Average / Weak) and for the whole class, showing which topics have weak students and who they are, with Excel export."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Live test results now show each student's percentile (in the list, the PDF merit list, the Excel export and old exams), plus the highest and average percentile. Only submitted students are counted; equal marks get the same percentile."]},{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
 const WN_KEY = 'dy_seen_version_admin';
 let updNewNotes = [];
 function wnParse(text){
@@ -2514,6 +2609,7 @@ function showView(id){
     liveRefreshIntervalId = null;
   }
   if (id !== 'view-attendance') attStopCi();
+  if (id !== 'view-polls') plStopTimer();
   updateTopBack(id);
   currentViewId = id;
   document.getElementById('btn-refresh').style.display = (id === 'view-login') ? 'none' : 'inline-flex';
@@ -3239,6 +3335,329 @@ function attRenderSettings(){
   });
 }
 document.getElementById('menu-attendance').addEventListener('click', openAttendance);
+/* ---------------- POLLS & FEEDBACK ---------------- */
+var plData = null, plEditId = null, plQs = [], plCur = null, plTimer = 0;   // var: showView may call plStopTimer early
+const PL_TYPES = { single: 'One choice', multi: 'Several choices', rating: 'Rating 1–5 ★', text: 'Written answer' };
+const PL_STATE = { draft: 'Draft', active: 'Running', closed: 'Closed' };
+const PL_TPL = {
+  'Class feedback': { title: 'Class feedback', desc: 'Your answers help us teach better. It takes less than a minute.', qs: [
+    { type: 'rating', text: "How would you rate today's class?" },
+    { type: 'single', text: "How much of today's topic did you understand?", options: ['Fully', 'Mostly', 'About half', 'Very little'] },
+    { type: 'single', text: 'How was the pace of teaching?', options: ['Too slow', 'Just right', 'Too fast'] },
+    { type: 'multi', text: 'Where do you need more help?', options: ['Concepts / theory', 'Solved examples', 'Practice questions', 'Shortcuts and tricks', 'Nothing, all clear'] },
+    { type: 'text', text: 'Any suggestion for the teacher?' } ] },
+  'Understanding check': { title: 'Did you understand the topic?', desc: '', qs: [
+    { type: 'single', text: "Did you understand today's topic?", options: ['Yes, completely', 'Mostly, a few doubts', 'No, please explain again'] },
+    { type: 'single', text: 'Should this topic be revised in the next class?', options: ['Yes', 'No'] },
+    { type: 'text', text: 'Write your doubt (optional)' } ] },
+  'Difficult topics': { title: 'Which topics are difficult for you?', desc: 'Choose all that apply. We will plan extra classes on the most chosen topics.', qs: [
+    { type: 'multi', text: 'Which topics do you find difficult?', options: ['Percentage', 'Profit and Loss', 'Time and Work', 'Time, Speed and Distance', 'Number System', 'Reasoning puzzles'] },
+    { type: 'rating', text: 'How confident are you for the coming test?' } ] },
+  'Course & teacher feedback': { title: 'Monthly course feedback', desc: 'Please answer honestly. Your answers are anonymous.', qs: [
+    { type: 'rating', text: 'Overall, how satisfied are you with the classes?' },
+    { type: 'rating', text: 'How clearly does the teacher explain?' },
+    { type: 'single', text: 'Are your doubts cleared in class?', options: ['Always', 'Usually', 'Sometimes', 'Rarely'] },
+    { type: 'single', text: 'Are the study material and tests helpful?', options: ['Very helpful', 'Helpful', 'Somewhat', 'Not helpful'] },
+    { type: 'text', text: 'What should we improve?' } ] },
+  'Blank': { title: '', desc: '', qs: [ { type: 'single', text: '', options: ['', ''] } ] }
+};
+const plFmtDT = d => d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+function plStopTimer(){ if (plTimer){ clearInterval(plTimer); plTimer = 0; } }
+function plPanel(which){
+  plStopTimer();
+  ['list', 'edit', 'view'].forEach(k => { document.getElementById('pl-' + k + '-panel').style.display = k === which ? '' : 'none'; });
+  window.scrollTo(0, 0);
+}
+function plGroupOptions(){
+  const out = new Map(), norm = v => String(v || '').trim().toLowerCase();
+  ((plData && plData.groups) || []).forEach(g => {
+    const key = norm(g.class) + '|' + norm(g.semester);
+    const cur = out.get(key) || { class: g.class || '', semester: g.semester || '', students: 0 };
+    cur.students += g.students; out.set(key, cur);
+  });
+  return [...out.values()].sort((a, b) => b.students - a.students || attGroupLabel(a).localeCompare(attGroupLabel(b)));
+}
+const plGroupsText = gs => !gs || !gs.length ? 'All students' : gs.map(g => g.semester ? `${g.class || '(no class)'} · ${g.semester}` : (g.class || '(no class)')).join(', ');
+
+async function openPolls(){
+  showView('view-polls');
+  plPanel('list');
+  await plLoadList();
+}
+async function plLoadList(){
+  const el = document.getElementById('pl-list');
+  el.innerHTML = '<div class="spin"></div>';
+  try{
+    const r = await rpc('admin_poll_list', adminCreds());
+    if (!r || !r.ok){ el.innerHTML = `<div class="upload-hint">${esc((r && r.error) || 'Unable to load polls.')}</div>`; return; }
+    plData = r;
+    if (!r.polls.length){ el.innerHTML = '<div class="upload-hint">No polls yet. Tap ➕ New poll and start from a template such as “Class feedback”.</div>'; return; }
+    el.innerHTML = r.polls.map(p => {
+      const pct = p.target ? Math.round(100 * p.responses / p.target) : 0;
+      return `<div class="pl-item" data-id="${p.id}">
+        <div class="t">${esc(p.title)}<span class="pl-st ${p.state}">${PL_STATE[p.state]}</span>${p.anonymous ? '<span class="pl-tag">anonymous</span>' : '<span class="pl-tag">named</span>'}${p.share_results ? '<span class="pl-tag">shared with students</span>' : ''}</div>
+        <div class="m">${p.questions.length} question${p.questions.length === 1 ? '' : 's'} · ${esc(plGroupsText(p.groups))} · created ${esc(plFmtDT(p.created_at))}${p.state === 'active' && p.close_at ? ' · closes ' + esc(plFmtDT(p.close_at)) : ''}</div>
+        ${p.state === 'draft' ? '' : `<div class="pl-prog"><i style="width:${Math.min(100, pct)}%"></i></div><div class="m">${p.responses} of ${p.target} answered (${pct}%)</div>`}
+      </div>`;
+    }).join('');
+  }catch(_e){ el.innerHTML = '<div class="upload-hint">Unable to load polls. If you just updated, run <b>088_polls.sql</b> in Supabase.</div>'; }
+}
+document.getElementById('pl-list').addEventListener('click', (e) => { const c = e.target.closest('.pl-item'); if (c) plOpen(+c.dataset.id); });
+
+/* ---- editor ---- */
+function plEdit(poll){
+  plEditId = poll && poll.id && poll.state === 'draft' ? poll.id : null;
+  plPanel('edit');
+  document.getElementById('pl-err').textContent = '';
+  document.getElementById('pl-tpls').innerHTML = Object.keys(PL_TPL).map(k => `<button type="button" data-tpl="${esc(k)}">${esc(k)}</button>`).join('');
+  document.getElementById('pl-tpls').parentElement.querySelector('.field-label').style.display = plEditId ? 'none' : '';
+  document.getElementById('pl-tpls').style.display = plEditId ? 'none' : '';
+  const src = poll || { title: PL_TPL['Class feedback'].title, description: PL_TPL['Class feedback'].desc, questions: PL_TPL['Class feedback'].qs, groups: [], anonymous: true, mandatory: true };
+  document.getElementById('pl-title').value = src.title || '';
+  document.getElementById('pl-desc').value = src.description || '';
+  plQs = (src.questions || []).map(q => ({ type: q.type, text: q.text || '', options: (q.options || []).slice(), required: q.required }));
+  document.getElementById('pl-anon').checked = src.anonymous !== false;
+  document.getElementById('pl-mand').checked = src.mandatory !== false;
+  const ca = plEditId && src.close_at ? new Date(src.close_at) : null;
+  document.getElementById('pl-close').value = ca ? new Date(ca.getTime() - ca.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+  plRenderGroups(src.groups || []);
+  plRenderQs();
+}
+function plRenderGroups(sel){
+  const box = document.getElementById('pl-groups'), opts = plGroupOptions(), norm = v => String(v || '').trim().toLowerCase();
+  const isSel = g => sel.some(s => norm(s.class) === norm(g.class) && norm(s.semester) === norm(g.semester));
+  box.innerHTML = `<label class="att-all"><input type="checkbox" id="pl-g-all" ${sel.length ? '' : 'checked'}> <b>All students</b> <span style="color:var(--text-dim);">(${(plData && plData.students) || 0})</span></label>`
+    + (opts.length ? '<div class="att-or">or choose classes:</div>' + opts.map((g, i) => `<label><input type="checkbox" data-gi="${i}" ${isSel(g) ? 'checked' : ''}> ${esc(attGroupLabel(g))} <span style="color:var(--text-dim);">(${g.students})</span></label>`).join('') : '');
+  const all = document.getElementById('pl-g-all');
+  const sync = () => box.querySelectorAll('input[data-gi]').forEach(x => { x.disabled = all.checked; if (all.checked) x.checked = false; x.parentElement.style.opacity = all.checked ? .45 : 1; });
+  all.addEventListener('change', sync); sync();
+}
+function plRenderQs(){
+  document.getElementById('pl-qs').innerHTML = plQs.map((q, i) => `<div class="pl-q" data-i="${i}">
+    <div class="pl-q-top"><b>Q${i + 1}</b>
+      <select data-f="type">${Object.entries(PL_TYPES).map(([k, v]) => `<option value="${k}" ${q.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <span class="sp"></span>
+      <button type="button" data-act="up" title="Move up" ${i ? '' : 'disabled'}>↑</button>
+      <button type="button" data-act="down" title="Move down" ${i < plQs.length - 1 ? '' : 'disabled'}>↓</button>
+      <button type="button" data-act="del" title="Remove">✕</button>
+    </div>
+    <input data-f="text" maxlength="200" placeholder="Write the question" value="${esc(q.text)}">
+    ${q.type === 'single' || q.type === 'multi' ? `<textarea data-f="options" rows="${Math.max(3, (q.options || []).length + 1)}" placeholder="One option per line (2 to 8)">${esc((q.options || []).join('\n'))}</textarea>
+      <div class="hint">One option per line. ${q.type === 'multi' ? 'Students may tick more than one.' : 'Students choose one.'}</div>` : ''}
+    ${q.type === 'rating' ? '<div class="hint">Students give 1 to 5 stars. You see the average and how many gave each.</div>' : ''}
+    <label class="att-chk"><input type="checkbox" data-f="required" ${(q.required == null ? q.type !== 'text' : q.required) ? 'checked' : ''}> Must answer</label>
+  </div>`).join('');
+}
+function plReadQs(){
+  document.querySelectorAll('#pl-qs .pl-q').forEach(el => {
+    const q = plQs[+el.dataset.i];
+    q.text = el.querySelector('[data-f="text"]').value;
+    const o = el.querySelector('[data-f="options"]'); if (o) q.options = o.value.split('\n');
+    q.required = el.querySelector('[data-f="required"]').checked;
+  });
+}
+document.getElementById('pl-qs').addEventListener('change', (e) => {
+  if (e.target.dataset.f !== 'type') return;
+  plReadQs();
+  const q = plQs[+e.target.closest('.pl-q').dataset.i];
+  q.type = e.target.value; q.required = q.type !== 'text';
+  if ((q.type === 'single' || q.type === 'multi') && !(q.options || []).filter(x => x.trim()).length) q.options = ['', ''];
+  plRenderQs();
+});
+document.getElementById('pl-qs').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  plReadQs();
+  const i = +b.closest('.pl-q').dataset.i, act = b.dataset.act;
+  if (act === 'del'){ if (plQs.length === 1){ toast('A poll needs at least one question.', 'err'); return; } plQs.splice(i, 1); }
+  if (act === 'up' && i > 0) [plQs[i - 1], plQs[i]] = [plQs[i], plQs[i - 1]];
+  if (act === 'down' && i < plQs.length - 1) [plQs[i + 1], plQs[i]] = [plQs[i], plQs[i + 1]];
+  plRenderQs();
+});
+document.getElementById('pl-addq').addEventListener('click', () => {
+  plReadQs();
+  if (plQs.length >= 10){ toast('A poll can have at most 10 questions.', 'err'); return; }
+  plQs.push({ type: 'single', text: '', options: ['', ''], required: true }); plRenderQs();
+});
+document.getElementById('pl-tpls').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-tpl]'); if (!b) return;
+  const t = PL_TPL[b.dataset.tpl];
+  document.getElementById('pl-title').value = t.title; document.getElementById('pl-desc').value = t.desc;
+  plQs = t.qs.map(q => ({ type: q.type, text: q.text, options: (q.options || []).slice(), required: q.type !== 'text' }));
+  plRenderQs();
+});
+function plCollect(){
+  plReadQs();
+  const opts = plGroupOptions(), all = document.getElementById('pl-g-all').checked;
+  const groups = all ? [] : [...document.querySelectorAll('#pl-groups input[data-gi]:checked')].map(x => ({ class: opts[+x.dataset.gi].class, semester: opts[+x.dataset.gi].semester }));
+  const cv = document.getElementById('pl-close').value;
+  return { all, poll: { title: document.getElementById('pl-title').value.trim(), description: document.getElementById('pl-desc').value.trim(),
+    questions: plQs.map(q => ({ type: q.type, text: q.text.trim(), options: q.type === 'single' || q.type === 'multi' ? q.options.map(x => x.trim()).filter(Boolean) : [], required: q.required })),
+    groups, anonymous: document.getElementById('pl-anon').checked, mandatory: document.getElementById('pl-mand').checked,
+    close_at: cv ? new Date(cv).toISOString() : null } };
+}
+async function plSave(start){
+  const err = document.getElementById('pl-err'); err.textContent = '';
+  const { all, poll } = plCollect();
+  if (!all && !poll.groups.length){ err.textContent = 'Tick "All students" or at least one class.'; return; }
+  if (!poll.title){ err.textContent = 'Write a title for the poll.'; return; }
+  const btns = ['pl-save', 'pl-save-start'].map(id => document.getElementById(id)); btns.forEach(b => { b.disabled = true; });
+  try{
+    const r = await rpc('admin_poll_save', { ...adminCreds(), p_id: plEditId, p_poll: poll });
+    if (!r || !r.ok){ err.textContent = (r && r.error) || 'Unable to save the poll.'; return; }
+    if (start){
+      const s = await rpc('admin_poll_state', { ...adminCreds(), p_id: r.id, p_action: 'start' });
+      if (!s || !s.ok){ err.textContent = (s && s.error) || 'Saved, but could not start the poll.'; return; }
+      toast('Poll started. Students will see it when they open the app.', 'ok');
+    } else toast('Poll saved as a draft.', 'ok');
+    await plOpen(r.id);
+  }catch(_e){ err.textContent = 'Connection error.'; }
+  finally{ btns.forEach(b => { b.disabled = false; }); }
+}
+document.getElementById('pl-save').addEventListener('click', () => plSave(false));
+document.getElementById('pl-save-start').addEventListener('click', () => {
+  const { poll } = plCollect();
+  const who = poll.groups.length ? plGroupsText(poll.groups) : 'all students';
+  if (!confirm(`Start this poll now for ${who}?\n\nOnce started, the questions and the ${poll.anonymous ? 'anonymous' : 'named'} setting cannot be changed.`)) return;
+  plSave(true);
+});
+document.getElementById('pl-new').addEventListener('click', () => plEdit(null));
+document.getElementById('pl-edit-back').addEventListener('click', () => { plPanel('list'); plLoadList(); });
+document.getElementById('pl-view-back').addEventListener('click', () => { plPanel('list'); plLoadList(); });
+
+// preview: the same form the student sees (nothing is sent)
+function plFormHtml(p, prefix){
+  return `<div style="font-size:17px; font-weight:800; margin-bottom:2px;">${esc(p.title || '(no title)')}</div>
+    ${p.description ? `<div style="font-size:13px; color:var(--text-dim);">${esc(p.description)}</div>` : ''}
+    ${p.anonymous !== false ? '<div style="font-size:12px; color:#16a085; margin-top:6px;">🔒 Anonymous: your teacher sees only the totals, not your name with your answer.</div>' : '<div style="font-size:12px; color:var(--warn); margin-top:6px;">Your name is recorded with your answer.</div>'}
+    ${p.questions.map((q, i) => `<div class="pl-fq"><div class="qt">${i + 1}. ${esc(q.text || '(no question)')} ${q.required ? '<span style="color:#e74c3c;">*</span>' : '<small>(optional)</small>'}</div>
+      ${q.type === 'single' || q.type === 'multi' ? q.options.map(o => `<label class="pl-fo"><input type="${q.type === 'single' ? 'radio' : 'checkbox'}" name="${prefix}${i}"> ${esc(o)}</label>`).join('')
+        : q.type === 'rating' ? '<div class="pl-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>'
+        : '<textarea placeholder="Type here (optional)" maxlength="500"></textarea>'}</div>`).join('')}`;
+}
+document.getElementById('pl-preview').addEventListener('click', () => {
+  const { poll } = plCollect();
+  poll.questions.forEach(q => { if (q.required == null) q.required = q.type !== 'text'; });
+  document.getElementById('pl-prev-body').innerHTML = plFormHtml(poll, 'plpv');
+  document.getElementById('pl-prev-modal').style.display = '';
+});
+document.getElementById('pl-prev-close').addEventListener('click', () => { document.getElementById('pl-prev-modal').style.display = 'none'; });
+
+/* ---- results ---- */
+function plBars(labels, counts, base){
+  const max = Math.max(0, ...counts);
+  return labels.map((l, k) => { const c = counts[k] || 0, pct = base ? Math.round(100 * c / base) : 0;
+    return `<div class="pl-bar ${c && c === max ? 'top' : ''}"><div class="lb" title="${esc(l)}">${esc(l)}</div><div class="tr"><i style="width:${pct}%"></i></div><div class="v">${c} · ${pct}%</div></div>`; }).join('');
+}
+function plResultsHtml(results, withText){
+  return results.map((q, i) => {
+    let body = '';
+    if (q.type === 'rating'){
+      body = `<div class="pl-avg">${q.avg != null ? Number(q.avg).toFixed(1) : '—'} <small>/ 5 ★ average</small></div>`
+        + plBars(['5 ★', '4 ★', '3 ★', '2 ★', '1 ★'], (q.counts || []).slice().reverse(), q.answered);
+    } else if (q.type === 'single' || q.type === 'multi'){
+      body = plBars(q.options, q.counts || [], q.answered);
+    } else if (withText){
+      body = q.texts && q.texts.length ? `<div class="pl-texts">${q.texts.map(t => `<div>${esc(t)}</div>`).join('')}</div>` : '<div class="sub">No written answers yet.</div>';
+    } else return '';
+    return `<div class="pl-res"><h4>${i + 1}. ${esc(q.text)}</h4>
+      <div class="sub">${q.answered} answered${q.type === 'multi' ? ' · students could choose more than one, so % add up to more than 100' : ''}${q.type === 'text' ? ' · shown to you only, never to students' : ''}</div>${body}</div>`;
+  }).join('');
+}
+async function plOpen(id, quiet){
+  if (!quiet){ plPanel('view'); document.getElementById('pl-view').innerHTML = '<div class="spin"></div>'; }
+  try{
+    const r = await rpc('admin_poll_results', { ...adminCreds(), p_id: id });
+    if (!r || !r.ok){ document.getElementById('pl-view').innerHTML = `<div class="upload-hint">${esc((r && r.error) || 'Unable to load the poll.')}</div>`; return; }
+    plCur = r; plRenderView();
+    plStopTimer();
+    if (r.poll.state === 'active') plTimer = setInterval(() => { if (currentViewId === 'view-polls' && document.getElementById('pl-view-panel').style.display !== 'none' && !document.hidden) plOpen(id, true); else if (currentViewId !== 'view-polls') plStopTimer(); }, 20000);
+  }catch(_e){ if (!quiet) document.getElementById('pl-view').innerHTML = '<div class="upload-hint">Connection error.</div>'; }
+}
+function plRenderView(){
+  const p = plCur.poll, pct = p.target ? Math.round(100 * p.responses / p.target) : 0;
+  const pend = plCur.pending || [];
+  document.getElementById('pl-view').innerHTML = `
+    <div class="section-title" style="font-size:18px;">${esc(p.title)} <span class="pl-st ${p.state}">${PL_STATE[p.state]}</span></div>
+    <div class="section-sub">${esc(plGroupsText(p.groups))} · ${p.anonymous ? '🔒 anonymous' : 'named'} · ${p.mandatory ? 'compulsory' : 'optional'}${p.activated_at ? ' · started ' + esc(plFmtDT(p.activated_at)) : ''}${p.state === 'active' && p.close_at ? ' · closes ' + esc(plFmtDT(p.close_at)) : ''}${p.closed_at ? ' · closed ' + esc(plFmtDT(p.closed_at)) : ''}</div>
+    ${p.state === 'draft' ? '<div class="upload-hint">This poll is a draft. Students cannot see it until you start it.</div>'
+      : `<div class="pl-prog" style="height:10px;"><i style="width:${Math.min(100, pct)}%"></i></div><div style="font-size:13px; margin-bottom:4px;"><b>${p.responses}</b> of ${p.target} students answered (${pct}%)${p.state === 'active' ? ' · updates every 20 s' : ''}</div>`}
+    <div class="pl-actions">
+      ${p.state === 'draft' ? '<button class="btn btn-ghost btn-sm" data-pa="edit" type="button" style="width:auto;">✏️ Edit</button><button class="btn btn-primary btn-sm" data-pa="start" type="button" style="width:auto;">▶ Start poll</button>' : ''}
+      ${p.state === 'active' ? '<button class="btn btn-danger btn-sm" data-pa="close" type="button" style="width:auto;">■ Close poll</button>' : ''}
+      ${p.state === 'closed' ? `<button class="btn ${p.share_results ? 'btn-ghost' : 'btn-primary'} btn-sm" data-pa="share" type="button" style="width:auto;">${p.share_results ? '🙈 Stop showing result to students' : '📢 Show result graph to students'}</button>
+         <button class="btn btn-ghost btn-sm" data-pa="start" type="button" style="width:auto;">▶ Start again</button>` : ''}
+      ${p.state !== 'draft' ? '<button class="btn btn-ghost btn-sm" data-pa="xlsx" type="button" style="width:auto;">📊 Export (Excel)</button>' : ''}
+      <button class="btn btn-ghost btn-sm" data-pa="copy" type="button" style="width:auto;">📄 Use as new poll</button>
+      <button class="btn btn-danger btn-sm" data-pa="del" type="button" style="width:auto;">🗑 Delete</button>
+    </div>
+    ${p.share_results ? '<div class="upload-hint" style="margin-bottom:10px;">📢 Students of this poll can see the graphs (totals only, never names or written answers) under <b>Poll results</b> on their home screen for 30 days.</div>' : ''}
+    ${p.state === 'draft' ? plFormHtml(p, 'plv') : plResultsHtml(plCur.results, true)}
+    ${p.state !== 'draft' && pend.length ? `<details class="pl-res"><summary style="cursor:pointer; font-weight:700;">⏳ Not answered yet (${pend.length})</summary>
+        <div style="font-size:12.5px; margin-top:8px; columns:2 180px;">${pend.map(s => `<div>${esc(s.name || '(no name)')} <span style="color:var(--text-dim);">${esc([s.class, s.semester].filter(Boolean).join(' · '))}</span></div>`).join('')}</div></details>` : ''}
+    ${plCur.responses && plCur.responses.length ? `<details class="pl-res"><summary style="cursor:pointer; font-weight:700;">👤 Answers by student (${plCur.responses.length})</summary>
+        <div style="overflow:auto; margin-top:8px;"><table class="att-tbl"><tr><th>Name</th>${p.questions.map((q, i) => `<th>Q${i + 1}</th>`).join('')}</tr>
+        ${plCur.responses.map(x => `<tr><td>${esc(x.name || x.mobile)}</td>${p.questions.map((q, i) => `<td>${esc(plAnsText(q, x.answers[i]))}</td>`).join('')}</tr>`).join('')}</table></div></details>` : ''}`;
+}
+function plAnsText(q, a){
+  if (a == null) return '';
+  if (q.type === 'single') return q.options[a] || '';
+  if (q.type === 'multi') return (a || []).map(k => q.options[k]).filter(Boolean).join(', ');
+  if (q.type === 'rating') return a + ' ★';
+  return String(a);
+}
+document.getElementById('pl-view').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-pa]'); if (!b || !plCur) return;
+  const p = plCur.poll, act = b.dataset.pa;
+  if (act === 'edit') return plEdit(p);
+  if (act === 'copy'){ plEdit({ ...p, id: null, state: 'draft', title: p.title }); return; }
+  if (act === 'xlsx') return plExport();
+  let r;
+  try{
+    if (act === 'start'){
+      if (!confirm(`Start "${p.title}" for ${p.groups.length ? plGroupsText(p.groups) : 'all students'}?${p.state === 'closed' ? '\n\nStudents who already answered will not be asked again. Sharing of the result stops while it runs.' : ''}`)) return;
+      r = await rpc('admin_poll_state', { ...adminCreds(), p_id: p.id, p_action: 'start' });
+    } else if (act === 'close'){
+      if (!confirm(`Close "${p.title}" now? Students will no longer be asked.`)) return;
+      r = await rpc('admin_poll_state', { ...adminCreds(), p_id: p.id, p_action: 'close' });
+    } else if (act === 'share'){
+      if (!p.share_results && !confirm('Show the result graphs to the students of this poll?\n\nThey will see only totals and percentages, never names, who chose what, or written answers.')) return;
+      r = await rpc('admin_poll_share', { ...adminCreds(), p_id: p.id, p_share: !p.share_results });
+    } else if (act === 'del'){
+      if (!confirm(`Delete the poll "${p.title}" and all its answers?\n\nThis cannot be undone.`)) return;
+      r = await rpc('admin_poll_delete', { ...adminCreds(), p_id: p.id });
+      if (r && r.ok){ toast('Poll deleted.', 'ok'); plPanel('list'); plLoadList(); return; }
+    }
+    if (r && r.ok){ toast({ start: 'Poll started.', close: 'Poll closed.', share: p.share_results ? 'Students can no longer see the result.' : 'Result shared with students.' }[act], 'ok'); plOpen(p.id); }
+    else toast((r && r.error) || 'Something went wrong.', 'err');
+  }catch(_e){ toast('Connection error.', 'err'); }
+});
+async function plExport(){
+  try{
+    const p = plCur.poll, wb = new ExcelJS.Workbook(), sh = wb.addWorksheet('Summary');
+    sh.addRow([p.title]).font = { bold: true, size: 13 };
+    sh.addRow([`${p.responses} of ${p.target} answered · ${plGroupsText(p.groups)} · ${p.anonymous ? 'anonymous' : 'named'}`]);
+    sh.addRow([]);
+    plCur.results.forEach((q, i) => {
+      sh.addRow([`Q${i + 1}. ${q.text}`, `${q.answered} answered`]).font = { bold: true };
+      if (q.type === 'rating'){ sh.addRow(['Average', Number(q.avg || 0)]); [5, 4, 3, 2, 1].forEach(k => sh.addRow([k + ' ★', q.counts[k - 1]])); }
+      else if (q.type === 'text') (q.texts || []).forEach(t => sh.addRow([t]));
+      else q.options.forEach((o, k) => sh.addRow([o, q.counts[k], q.answered ? Math.round(100 * q.counts[k] / q.answered) + '%' : '0%']));
+      sh.addRow([]);
+    });
+    sh.getColumn(1).width = 48; sh.getColumn(2).width = 16; sh.getColumn(3).width = 10;
+    if (plCur.responses && plCur.responses.length){
+      const s2 = wb.addWorksheet('Answers by student');
+      s2.addRow(['Name', 'Mobile', 'Class', 'Semester / year', ...p.questions.map((q, i) => `Q${i + 1}. ${q.text}`)]).font = { bold: true };
+      plCur.responses.forEach(x => s2.addRow([x.name, x.mobile, x.class, x.semester, ...p.questions.map((q, i) => plAnsText(q, x.answers[i]))]));
+    }
+    const buf = await wb.xlsx.writeBuffer(), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    a.download = `poll-${p.title.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 40) || p.id}.xlsx`; document.body.appendChild(a); a.click(); a.remove();
+    toast('Poll exported.', 'ok');
+  }catch(_e){ toast('Unable to export.', 'err'); }
+}
+document.getElementById('menu-polls').addEventListener('click', openPolls);
+
 
 document.getElementById('menu-feedback').addEventListener('click', loadFeedback);
 document.getElementById('menu-challenge').addEventListener('click', openChallengeSection);
