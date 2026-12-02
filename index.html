@@ -15,7 +15,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cWbIJGtIWzU6BrmyAvkY3bHhvG3pD7BOg4tzlWRXkK8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EjoJeGxkBZFobvF/08LqJBbflcdnfubxO/i/NW7xfZg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Admin Dashboard — Dhyeodaya</title>
 <link rel="manifest" href="manifest-admin.json">
@@ -244,6 +244,44 @@
   .dash-stat-num{display:block; font-size:20px; font-weight:800; color:var(--accent-text);}
   .dash-stat-lbl{display:block; font-size:11px; color:var(--text-mute); margin-top:2px;}
 
+  .att-new{border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; margin-bottom:12px; background:var(--card);}
+  .att-new > summary{cursor:pointer; font-weight:700; font-size:14px;}
+  .att-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:0 12px;}
+  .att-groups{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 6px;}
+  .att-groups label{display:flex; align-items:center; gap:6px; font-size:12.5px; border:1px solid var(--line-soft); border-radius:8px; padding:5px 9px; cursor:pointer; background:var(--field);}
+  .att-groups input{width:auto; margin:0;}
+  .att-err{color:#ff8a7d; font-size:12.5px; min-height:16px; margin:4px 0;}
+  .att-cls{border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:var(--card); cursor:pointer;}
+  .att-cls:hover{border-color:var(--accent);}
+  .att-cls .t{font-weight:700; font-size:14px;} .att-cls .m{font-size:12px; color:var(--text-dim); margin-top:3px;}
+  .att-cnt{font-size:12px; margin-top:5px; display:flex; gap:10px; flex-wrap:wrap;}
+  .att-open{background:#16a085; color:#fff; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; margin-left:6px;}
+  .att-row{display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px dashed var(--line-soft);}
+  .att-row .n{flex:1; min-width:0; font-size:13px;} .att-row .n small{display:block; color:var(--text-dim); font-size:11.5px;}
+  .att-seg{display:flex; gap:4px;}
+  .att-seg button{width:34px !important; height:30px; padding:0 !important; margin:0 !important; border-radius:7px; border:1px solid var(--line-soft); background:var(--field); color:var(--text-dim); font-weight:700; font-size:12px; cursor:pointer;}
+  .att-seg button.on[data-s="P"]{background:#16a085; border-color:#16a085; color:#fff;}
+  .att-seg button.on[data-s="A"]{background:#e74c3c; border-color:#e74c3c; color:#fff;}
+  .att-seg button.on[data-s="L"]{background:#d4a000; border-color:#d4a000; color:#fff;}
+  .att-seg button.on[data-s="T"]{background:#8e44ad; border-color:#8e44ad; color:#fff;}
+  .att-row.dirty .n{color:var(--warn);}
+  .att-actions{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;}
+  .att-ci{border:2px solid #16a085; border-radius:14px; padding:12px; margin:10px 0; background:var(--card);}
+  .att-ci:fullscreen{display:flex !important; flex-direction:column; justify-content:center; align-items:center; background:#0d1b2a;}
+  .att-ci:fullscreen .att-ci-body{transform:scale(1.6);}
+  .att-ci-top{display:flex; justify-content:space-between; font-weight:700; color:#16a085; margin-bottom:8px;}
+  .att-ci-body{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center; margin-bottom:10px;}
+  .att-ci-body canvas{background:#fff; border-radius:10px; width:220px; height:220px;}
+  .att-ci-lbl{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-dim);}
+  .att-ci-code{font-size:46px; font-weight:800; letter-spacing:.12em; font-family:'Sora', monospace; color:var(--text);}
+  .att-ci-count{font-size:15px; font-weight:700; margin-top:8px; color:#16a085;}
+  .att-tbl{width:100%; border-collapse:collapse; font-size:12.5px;}
+  .att-tbl th{text-align:left; font-size:11px; color:var(--text-dim); text-transform:uppercase; padding:6px 4px; border-bottom:1px solid var(--line-soft);}
+  .att-tbl td{padding:7px 4px; border-bottom:1px dashed var(--line-soft);}
+  .att-tbl tr.low td{color:#ff8a7d;}
+  .att-tbl .num{text-align:center;}
+  .att-chk{display:flex; gap:8px; align-items:center; font-size:13px; margin:6px 0; cursor:pointer;}
+  .att-chk input{width:auto; margin:0;}
   .tabs{display:flex; gap:6px; margin:14px 0; background:var(--field-2); padding:5px; border-radius:11px;}
   .tab{flex:1; text-align:center; padding:9px 6px; border-radius:8px; font-size:12px; font-weight:600; color:var(--text-dim); cursor:pointer;}
   .tab.active{background:var(--accent); color:#04182b;}
@@ -473,6 +511,11 @@
         <div class="mi">🎓</div>
         <div class="mt">Student records</div>
         <div class="ms">Find a student, see results and the top 10</div>
+      </div>
+      <div class="menu-card" id="menu-attendance" style="display:none;">
+        <div class="mi">🗓</div>
+        <div class="mt">Attendance</div>
+        <div class="ms">Mark attendance, QR check-in and reports</div>
       </div>
       <div class="menu-card" id="menu-report">
         <div class="mi">📄</div>
@@ -958,6 +1001,76 @@
     <div class="footer"><span class="lock">Powered by <b>Dhyeodaya</b></span> · तैयारी से सफलता तक<br>© 2026 Ashutosh Kumar Dubey (Dhyeodaya) · All rights reserved · <a href="https://dhyeodaya.in/privacy.html" target="_blank" rel="noopener" style="color:inherit;">Privacy Policy</a></div>
   </div>
 
+  <div class="view" id="view-attendance">
+    <div class="section-title">🗓 Attendance</div>
+    <div class="section-sub">Create a class, mark attendance or open QR check-in, and see who is falling behind.</div>
+    <div id="att-off" class="upload-hint" style="display:none;">Attendance is not switched on for your institute. Please contact the platform administrator.</div>
+    <div id="att-on">
+      <div class="tabs">
+        <div class="tab active" id="atab-classes">Classes</div>
+        <div class="tab" id="atab-report">Report</div>
+        <div class="tab" id="atab-settings">Settings</div>
+      </div>
+
+      <div class="ctab-panel active" id="apanel-classes">
+        <details class="att-new" id="att-new"><summary>➕ New class</summary>
+          <div class="att-grid">
+            <div><label class="field-label">Date</label><input type="date" id="att-date"></div>
+            <div><label class="field-label">Title *</label><input id="att-title" maxlength="120" placeholder="e.g. Maths — morning batch"></div>
+            <div id="att-f-subject"><label class="field-label">Subject</label><input id="att-subject" maxlength="80"></div>
+            <div id="att-f-topic"><label class="field-label">Topic</label><input id="att-topic" maxlength="120"></div>
+            <div id="att-f-teacher"><label class="field-label">Teacher</label><input id="att-teacher" maxlength="80"></div>
+          </div>
+          <label class="field-label">Students</label>
+          <div id="att-groups" class="att-groups"></div>
+          <div class="att-err" id="att-new-err"></div>
+          <button class="btn btn-primary btn-sm" id="att-create" type="button" style="width:auto;">Create class</button>
+        </details>
+        <div id="att-list"><div class="spin"></div></div>
+      </div>
+
+      <div class="ctab-panel" id="apanel-class">
+        <button class="btn btn-ghost btn-sm" id="att-back" type="button" style="width:auto; margin-bottom:10px;">← All classes</button>
+        <div id="att-cls-head"></div>
+        <div id="att-ci" class="att-ci" style="display:none;">
+          <div class="att-ci-top"><span>📷 Check-in is open</span><span id="att-ci-left"></span></div>
+          <div class="att-ci-body">
+            <canvas id="att-ci-qr" width="260" height="260"></canvas>
+            <div class="att-ci-side">
+              <div class="att-ci-lbl">Code</div>
+              <div class="att-ci-code" id="att-ci-code">------</div>
+              <div class="att-ci-lbl" id="att-ci-sec">changes in 20s</div>
+              <div class="att-ci-count" id="att-ci-count">0 / 0 present</div>
+              <div style="font-size:12px; color:var(--text-dim); margin-top:6px;">Students: <b>My attendance → Mark attendance</b>, then scan the QR or type the code.</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" id="att-ci-full" type="button" style="width:auto;">⛶ Full screen</button>
+            <button class="btn btn-danger btn-sm" id="att-ci-stop" type="button" style="width:auto;">■ Stop check-in</button>
+          </div>
+        </div>
+        <div class="att-actions" id="att-actions"></div>
+        <div id="att-roster"></div>
+      </div>
+
+      <div class="ctab-panel" id="apanel-report">
+        <div class="att-grid">
+          <div><label class="field-label">From</label><input type="date" id="att-r-from"></div>
+          <div><label class="field-label">To</label><input type="date" id="att-r-to"></div>
+          <div><label class="field-label">Students</label><select id="att-r-group"></select></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;">
+          <button class="btn btn-primary btn-sm" id="att-r-show" type="button" style="width:auto;">Show report</button>
+          <button class="btn btn-ghost btn-sm" id="att-r-xlsx" type="button" style="width:auto;">📊 Export (Excel)</button>
+        </div>
+        <div id="att-rep"></div>
+      </div>
+
+      <div class="ctab-panel" id="apanel-settings">
+        <div id="att-set"></div>
+      </div>
+    </div>
+  </div>
   <div class="view" id="view-messages">
     <div class="section-title">Notices & messages</div>
     <div class="section-sub">Post announcements and chat with students.</div>
@@ -1566,10 +1679,10 @@ function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace
 /* ---------------- NEW VERSION CHECK ----------------
    "Refresh" reloads data only. When a new file is uploaded to GitHub, this
    notices it (by APP_VERSION) and offers to load the new version. */
-const APP_VERSION = '2026-12-01.3';
+const APP_VERSION = '2026-12-02.1';
 /* What's new: shown in the update banner, and once after the app updates. Newest first, keep a few.
    Add an entry here with every new APP_VERSION. */
-const APP_NOTES = /*NOTES*/[{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["Student records: topic analysis for each student (subject → topics, Strong / Average / Weak) and for the whole class, showing which topics have weak students and who they are, with Excel export."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Live test results now show each student's percentile (in the list, the PDF merit list, the Excel export and old exams), plus the highest and average percentile. Only submitted students are counted; equal marks get the same percentile."]},{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
+const APP_NOTES = /*NOTES*/[{"v": "2026-12-02.1", "date": "2 Dec 2026", "items": ["New 🗓 Attendance (when switched on for your institute): create a class, mark Present / Absent / Leave, open QR / code check-in for students, and see a report with Excel export."]},{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["Student records: topic analysis for each student (subject → topics, Strong / Average / Weak) and for the whole class, showing which topics have weak students and who they are, with Excel export."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Live test results now show each student's percentile (in the list, the PDF merit list, the Excel export and old exams), plus the highest and average percentile. Only submitted students are counted; equal marks get the same percentile."]},{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
 const WN_KEY = 'dy_seen_version_admin';
 let updNewNotes = [];
 function wnParse(text){
@@ -2398,6 +2511,7 @@ function showView(id){
     clearInterval(liveRefreshIntervalId);
     liveRefreshIntervalId = null;
   }
+  if (id !== 'view-attendance') attStopCi();
   updateTopBack(id);
   currentViewId = id;
   document.getElementById('btn-refresh').style.display = (id === 'view-login') ? 'none' : 'inline-flex';
@@ -2803,12 +2917,319 @@ async function doLogin(){
     startSessionWatch();
     showView('view-menu');
     loadDashboardStats();
+    attCheckMenu();
     checkTerms();
   }catch(err){
     errEl.textContent = 'Connection error. Please check your internet and try again.';
     btn.disabled = false; btn.textContent = 'Sign in';
   }
 }
+
+/* ---------------- ATTENDANCE (shown only when the super admin has switched it on) ---------------- */
+var attInfo = null, attCur = null, attEdits = {}, attCiTimer = 0, attCiCode = '', attRepData = null;   // var: showView may call attStopCi early
+const ATT_ST = { P: 'Present', A: 'Absent', L: 'Leave', T: 'Late' };
+const attToday = () => new Date().toLocaleDateString('en-CA');
+const attFmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const attGroupLabel = (g, by) => by === 'class' ? (g.class || '(no class)') : `${g.class || '(no class)'} · ${g.semester || '(no semester)'}`;
+function attGroupsText(groups){
+  if (!groups || !groups.length) return 'All students';
+  const by = attInfo && attInfo.settings ? attInfo.settings.group_by : 'class_semester';
+  return groups.map(g => attGroupLabel(g, by)).join(', ');
+}
+// the class / semester groups as the settings want them (merged by class when "By class")
+function attGroupOptions(){
+  const by = attInfo.settings.group_by, out = new Map();
+  (attInfo.groups || []).forEach(g => {
+    const key = by === 'class' ? (g.class || '') : (g.class || '') + '|' + (g.semester || '');
+    const cur = out.get(key) || { class: g.class || '', semester: by === 'class' ? '' : (g.semester || ''), students: 0 };
+    cur.students += g.students; out.set(key, cur);
+  });
+  return [...out.values()];
+}
+
+async function attCheckMenu(){
+  try{
+    const r = await rpc('admin_att_info', adminCreds());
+    attInfo = (r && r.ok) ? r : null;
+  }catch(_e){ attInfo = null; }
+  document.getElementById('menu-attendance').style.display = attInfo && attInfo.enabled ? '' : 'none';
+  return attInfo;
+}
+function attStopCi(){ if (attCiTimer){ clearInterval(attCiTimer); attCiTimer = 0; } }
+
+async function openAttendance(){
+  showView('view-attendance');
+  await attCheckMenu();
+  const on = !!(attInfo && attInfo.enabled);
+  document.getElementById('att-off').style.display = on ? 'none' : '';
+  document.getElementById('att-on').style.display = on ? '' : 'none';
+  if (!on) return;
+  attTab('classes');
+  attRenderNew();
+  attLoadList();
+}
+function attTab(t){
+  attStopCi();
+  ['classes', 'report', 'settings'].forEach(k => {
+    document.getElementById('atab-' + k).classList.toggle('active', k === t);
+    document.getElementById('apanel-' + k).classList.toggle('active', k === t);
+  });
+  document.getElementById('apanel-class').classList.remove('active');
+  if (t === 'report') attRepInit();
+  if (t === 'settings') attRenderSettings();
+}
+['classes', 'report', 'settings'].forEach(k => document.getElementById('atab-' + k).addEventListener('click', () => { attTab(k); if (k === 'classes') attLoadList(); }));
+
+function attRenderNew(){
+  const st = attInfo.settings;
+  document.getElementById('att-date').value = attToday();
+  document.getElementById('att-f-subject').style.display = st.rec_subject ? '' : 'none';
+  document.getElementById('att-f-topic').style.display = st.rec_topic ? '' : 'none';
+  document.getElementById('att-f-teacher').style.display = st.rec_teacher ? '' : 'none';
+  const box = document.getElementById('att-groups');
+  if (st.group_by === 'all'){ box.innerHTML = `<span style="font-size:13px;">All students of the institute (${attInfo.students})</span>`; return; }
+  const opts = attGroupOptions();
+  box.innerHTML = opts.length ? opts.map((g, i) => `<label><input type="checkbox" data-gi="${i}"> ${esc(attGroupLabel(g, st.group_by))} <span style="color:var(--text-dim);">(${g.students})</span></label>`).join('')
+                              : '<span style="font-size:13px;">No students yet.</span>';
+}
+document.getElementById('att-create').addEventListener('click', async () => {
+  const err = document.getElementById('att-new-err'); err.textContent = '';
+  const st = attInfo.settings, opts = attGroupOptions();
+  const groups = st.group_by === 'all' ? [] : [...document.querySelectorAll('#att-groups input:checked')].map(x => {
+    const g = opts[+x.dataset.gi]; return st.group_by === 'class' ? { class: g.class } : { class: g.class, semester: g.semester };
+  });
+  if (st.group_by !== 'all' && !groups.length){ err.textContent = 'Tick at least one class.'; return; }
+  const title = document.getElementById('att-title').value.trim();
+  if (!title){ err.textContent = 'Write a title for the class.'; return; }
+  const btn = document.getElementById('att-create'); btn.disabled = true;
+  try{
+    const r = await rpc('admin_att_session_create', { ...adminCreds(), p_date: document.getElementById('att-date').value || attToday(), p_title: title,
+      p_subject: document.getElementById('att-subject').value, p_topic: document.getElementById('att-topic').value,
+      p_teacher: document.getElementById('att-teacher').value, p_groups: groups });
+    if (r && r.ok){
+      toast(`Class created for ${r.students} student${r.students === 1 ? '' : 's'}.`, 'ok');
+      document.getElementById('att-title').value = ''; document.getElementById('att-topic').value = '';
+      document.getElementById('att-new').open = false;
+      attOpen(r.id);
+    } else err.textContent = (r && r.error) || 'Unable to create the class.';
+  }catch(_e){ err.textContent = 'Connection error.'; }
+  btn.disabled = false;
+});
+
+async function attLoadList(){
+  const el = document.getElementById('att-list');
+  el.innerHTML = '<div class="spin"></div>';
+  try{
+    const r = await rpc('admin_att_sessions', { ...adminCreds(), p_from: null, p_to: null });
+    if (!r || !r.ok){ el.innerHTML = `<div class="upload-hint">${esc((r && r.error) || 'Unable to load classes.')}</div>`; return; }
+    if (!r.rows.length){ el.innerHTML = '<div class="upload-hint">No classes in the last 30 days. Create one with ➕ New class.</div>'; return; }
+    const late = attInfo.settings.allow_late;
+    el.innerHTML = r.rows.map(c => `<div class="att-cls" data-id="${c.id}">
+      <div class="t">${esc(attFmtDate(c.date))} · ${esc(c.title)}${c.open ? '<span class="att-open">check-in open</span>' : ''}</div>
+      <div class="m">${[c.subject, c.topic, c.teacher].filter(Boolean).map(esc).join(' · ')}${[c.subject, c.topic, c.teacher].some(Boolean) ? ' · ' : ''}${esc(attGroupsText(c.groups))}</div>
+      <div class="att-cnt"><span>✅ ${c.p} present</span><span>❌ ${c.a} absent</span><span>🟡 ${c.l} leave</span>${late || c.t ? `<span>⏰ ${c.t} late</span>` : ''}<span style="color:var(--text-dim);">of ${c.total}</span></div>
+    </div>`).join('');
+  }catch(_e){ el.innerHTML = '<div class="upload-hint">Connection error.</div>'; }
+}
+document.getElementById('att-list').addEventListener('click', (e) => { const c = e.target.closest('.att-cls'); if (c) attOpen(+c.dataset.id); });
+
+async function attOpen(id){
+  attStopCi(); attEdits = {};
+  document.getElementById('apanel-classes').classList.remove('active');
+  document.getElementById('apanel-class').classList.add('active');
+  document.getElementById('att-roster').innerHTML = '<div class="spin"></div>';
+  document.getElementById('att-ci').style.display = 'none';
+  try{
+    const r = await rpc('admin_att_session', { ...adminCreds(), p_id: id });
+    if (!r || !r.ok){ document.getElementById('att-roster').innerHTML = `<div class="upload-hint">${esc((r && r.error) || 'Unable to load.')}</div>`; return; }
+    attCur = r;
+    const s = r.session, st = attInfo.settings;
+    document.getElementById('att-cls-head').innerHTML = `<div class="section-title" style="font-size:17px;">${esc(s.title)}</div>
+      <div class="section-sub">${esc(attFmtDate(s.date))}${[s.subject, s.topic, s.teacher].filter(Boolean).map(x => ' · ' + esc(x)).join('')} · ${esc(attGroupsText(s.groups))}</div>`;
+    document.getElementById('att-actions').innerHTML = `
+      <button class="btn btn-ghost btn-sm" id="att-allp" type="button" style="width:auto;">✅ Mark all present</button>
+      <button class="btn btn-primary btn-sm" id="att-save" type="button" style="width:auto;">💾 Save changes</button>
+      ${st.qr_enabled ? `<select id="att-ci-min" style="width:auto;"><option value="10">10 min</option><option value="15" selected>15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
+      <button class="btn btn-sm" id="att-ci-start" type="button" style="width:auto;">📷 Start QR check-in</button>` : ''}
+      <button class="btn btn-danger btn-sm" id="att-del" type="button" style="width:auto;">🗑 Delete class</button>`;
+    attRenderRoster();
+    if (st.qr_enabled && s.open_until) attStartCiLoop();
+  }catch(_e){ document.getElementById('att-roster').innerHTML = '<div class="upload-hint">Connection error.</div>'; }
+}
+function attRenderRoster(){
+  const late = attInfo.settings.allow_late, keys = late ? ['P', 'A', 'L', 'T'] : ['P', 'A', 'L'];
+  const rows = attCur.roster;
+  const n = k => rows.filter(x => (attEdits[x.mobile] || x.status) === k).length;
+  document.getElementById('att-roster').innerHTML =
+    `<div style="font-size:12.5px; color:var(--text-dim); margin-bottom:4px;">✅ ${n('P')} · ❌ ${n('A')} · 🟡 ${n('L')}${late ? ' · ⏰ ' + n('T') : ''} of ${rows.length}${Object.keys(attEdits).length ? ` · <b style="color:var(--warn);">${Object.keys(attEdits).length} unsaved change(s)</b>` : ''}</div>`
+    + rows.map(x => { const cur = attEdits[x.mobile] || x.status; return `<div class="att-row${attEdits[x.mobile] ? ' dirty' : ''}" data-m="${esc(x.mobile)}">
+        <div class="n">${esc(x.name || '')}<small>${esc(maskMobile(x.mobile))}${x.class ? ' · ' + esc(x.class) : ''}${x.semester ? ' · ' + esc(x.semester) : ''}${x.method === 'code' && !attEdits[x.mobile] ? ' · checked in by code' : ''}</small></div>
+        <div class="att-seg">${keys.map(k => `<button type="button" data-s="${k}" class="${cur === k ? 'on' : ''}" title="${ATT_ST[k]}">${k}</button>`).join('')}</div>
+      </div>`; }).join('');
+}
+document.getElementById('att-roster').addEventListener('click', (e) => {
+  const b = e.target.closest('.att-seg button'); if (!b) return;
+  const m = b.closest('.att-row').dataset.m, orig = attCur.roster.find(x => x.mobile === m).status;
+  if (b.dataset.s === orig) delete attEdits[m]; else attEdits[m] = b.dataset.s;
+  attRenderRoster();
+});
+document.getElementById('att-actions').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b || !attCur) return;
+  if (b.id === 'att-allp'){ attCur.roster.forEach(x => { if (x.status !== 'P') attEdits[x.mobile] = 'P'; }); attRenderRoster(); return; }
+  if (b.id === 'att-save'){
+    const marks = Object.entries(attEdits).map(([mobile, status]) => ({ mobile, status }));
+    if (!marks.length){ toast('No changes to save.', ''); return; }
+    b.disabled = true;
+    try{
+      const r = await rpc('admin_att_mark', { ...adminCreds(), p_id: attCur.session.id, p_marks: marks });
+      if (r && r.ok){ toast(`Saved ${r.saved} change${r.saved === 1 ? '' : 's'}.`, 'ok'); attOpen(attCur.session.id); }
+      else toast((r && r.error) || 'Unable to save.', 'err');
+    }catch(_e){ toast('Connection error.', 'err'); }
+    b.disabled = false; return;
+  }
+  if (b.id === 'att-ci-start'){
+    b.disabled = true;
+    try{
+      const r = await rpc('admin_att_checkin', { ...adminCreds(), p_id: attCur.session.id, p_action: 'open', p_minutes: +document.getElementById('att-ci-min').value });
+      if (r && r.ok){ attShowCi(r); attStartCiLoop(); } else toast((r && r.error) || 'Unable to open check-in.', 'err');
+    }catch(_e){ toast('Connection error.', 'err'); }
+    b.disabled = false; return;
+  }
+  if (b.id === 'att-del'){
+    if (!confirm(`Delete the class "${attCur.session.title}" (${attFmtDate(attCur.session.date)}) and its attendance?\n\nThis cannot be undone.`)) return;
+    try{
+      const r = await rpc('admin_att_session_delete', { ...adminCreds(), p_id: attCur.session.id });
+      if (r && r.ok){ toast('Class deleted.', 'ok'); attStopCi(); attTab('classes'); attLoadList(); }
+      else toast((r && r.error) || 'Unable to delete.', 'err');
+    }catch(_e){ toast('Connection error.', 'err'); }
+  }
+});
+document.getElementById('att-back').addEventListener('click', () => {
+  if (Object.keys(attEdits).length && !confirm('You have unsaved changes. Leave without saving?')) return;
+  attTab('classes'); attLoadList();
+});
+
+// check-in screen: big QR + 6-digit code; both change every 20 seconds
+function attDrawQr(text){
+  const c = document.getElementById('att-ci-qr'), g = c.getContext('2d');
+  const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+  const n = qr.getModuleCount(), quiet = 3, cell = Math.floor(c.width / (n + quiet * 2)), off = Math.floor((c.width - cell * n) / 2);
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect(off + k * cell, off + r * cell, cell, cell);
+}
+function attShowCi(r){
+  const box = document.getElementById('att-ci');
+  if (!r.open){ box.style.display = 'none'; attStopCi(); return; }
+  box.style.display = '';
+  if (r.code !== attCiCode){ attCiCode = r.code; document.getElementById('att-ci-code').textContent = r.code; attDrawQr(r.qr); }
+  document.getElementById('att-ci-sec').textContent = `changes in ${r.seconds_left}s`;
+  document.getElementById('att-ci-count').textContent = `${r.present} / ${r.total} present`;
+  const mins = Math.max(0, Math.round((new Date(r.open_until) - Date.now()) / 60000));
+  document.getElementById('att-ci-left').textContent = `closes in ${mins} min`;
+}
+function attStartCiLoop(){
+  attStopCi(); attCiCode = '';
+  let ticks = 0;
+  const tick = async () => {
+    if (!attCur || currentViewId !== 'view-attendance'){ attStopCi(); return; }
+    try{
+      const r = await rpc('admin_att_checkin', { ...adminCreds(), p_id: attCur.session.id, p_action: 'code', p_minutes: null });
+      if (!r || !r.ok){ attStopCi(); return; }
+      attShowCi(r);
+      if (++ticks % 5 === 0 && !Object.keys(attEdits).length){            // refresh the list now and then (who has checked in)
+        const s = await rpc('admin_att_session', { ...adminCreds(), p_id: attCur.session.id });
+        if (s && s.ok && !Object.keys(attEdits).length){ attCur.roster = s.roster; attRenderRoster(); }
+      }
+      if (!r.open){ attOpen(attCur.session.id); }
+    }catch(_e){}
+  };
+  tick(); attCiTimer = setInterval(tick, 2000);
+}
+document.getElementById('att-ci-stop').addEventListener('click', async () => {
+  try{ await rpc('admin_att_checkin', { ...adminCreds(), p_id: attCur.session.id, p_action: 'close', p_minutes: null }); }catch(_e){}
+  attStopCi(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  attOpen(attCur.session.id);
+});
+document.getElementById('att-ci-full').addEventListener('click', () => {
+  const box = document.getElementById('att-ci');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (box.requestFullscreen) box.requestFullscreen().catch(() => {});
+});
+
+// report
+function attRepInit(){
+  const f = document.getElementById('att-r-from'), t = document.getElementById('att-r-to');
+  if (!f.value){ const d = new Date(); f.value = new Date(d.getFullYear(), d.getMonth(), 1).toLocaleDateString('en-CA'); t.value = attToday(); }
+  const st = attInfo.settings, sel = document.getElementById('att-r-group');
+  sel.innerHTML = '<option value="">All students</option>' + (st.group_by === 'all' ? '' :
+    attGroupOptions().map((g, i) => `<option value="${i}">${esc(attGroupLabel(g, st.group_by))}</option>`).join(''));
+}
+document.getElementById('att-r-show').addEventListener('click', async () => {
+  const el = document.getElementById('att-rep'); el.innerHTML = '<div class="spin"></div>';
+  const st = attInfo.settings, gi = document.getElementById('att-r-group').value, g = gi === '' ? null : attGroupOptions()[+gi];
+  try{
+    const r = await rpc('admin_att_report', { ...adminCreds(), p_from: document.getElementById('att-r-from').value, p_to: document.getElementById('att-r-to').value,
+      p_group: g ? (st.group_by === 'class' ? { class: g.class } : { class: g.class, semester: g.semester }) : null });
+    if (!r || !r.ok){ el.innerHTML = `<div class="upload-hint">${esc((r && r.error) || 'Unable to load.')}</div>`; return; }
+    attRepData = r;
+    const low = r.rows.filter(x => x.low).length, withPct = r.rows.filter(x => x.pct != null);
+    const avg = withPct.length ? Math.round(withPct.reduce((s, x) => s + Number(x.pct), 0) / withPct.length * 10) / 10 : null;
+    const late = st.allow_late || r.rows.some(x => x.t);
+    el.innerHTML = `<div class="stat-bar" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:10px;">
+        <div class="stat-box"><div class="sv">${r.classes}</div><div class="sk">Classes</div></div>
+        <div class="stat-box"><div class="sv">${r.rows.length}</div><div class="sk">Students</div></div>
+        <div class="stat-box"><div class="sv">${avg == null ? '—' : avg + '%'}</div><div class="sk">Average</div></div>
+        <div class="stat-box"><div class="sv" style="color:#ff8a7d;">${low}</div><div class="sk">Below ${r.low_pct}%</div></div></div>`
+      + (r.rows.length ? `<div style="overflow-x:auto;"><table class="att-tbl"><thead><tr><th>Student</th><th>Class</th><th class="num">Classes</th><th class="num">P</th><th class="num">A</th><th class="num">L</th>${late ? '<th class="num">Late</th>' : ''}<th class="num">%</th></tr></thead><tbody>`
+        + r.rows.map(x => `<tr class="${x.low ? 'low' : ''}"><td>${esc(x.name || '')}<br><small style="color:var(--text-dim);">${esc(maskMobile(x.mobile))}</small></td>
+            <td>${esc([x.class, x.semester].filter(Boolean).join(' · '))}</td><td class="num">${x.total}</td><td class="num">${x.p}</td><td class="num">${x.a}</td><td class="num">${x.l}</td>
+            ${late ? `<td class="num">${x.t}</td>` : ''}<td class="num"><b>${x.pct == null ? '—' : x.pct + '%'}</b></td></tr>`).join('')
+        + '</tbody></table></div>' : '<div class="upload-hint">No classes in these dates.</div>')
+      + '<div style="font-size:11.5px; color:var(--text-dim); margin-top:8px;">% = (Present + Late) ÷ (classes − Leave). Red rows are below the low-attendance line.</div>';
+  }catch(_e){ el.innerHTML = '<div class="upload-hint">Connection error.</div>'; }
+});
+document.getElementById('att-r-xlsx').addEventListener('click', async () => {
+  if (!attRepData || !attRepData.rows.length){ toast('Show a report first.', 'err'); return; }
+  try{
+    const wb = new ExcelJS.Workbook(), sh = wb.addWorksheet('Attendance');
+    sh.addRow([`Attendance ${attFmtDate(attRepData.from)} – ${attFmtDate(attRepData.to)} · ${attRepData.classes} classes`]).font = { bold: true, size: 13 };
+    sh.addRow([]);
+    const head = sh.addRow(['Name', 'Mobile', 'Class', 'Semester / year', 'Classes', 'Present', 'Absent', 'Leave', 'Late', 'Attendance %', `Below ${attRepData.low_pct}%`]);
+    head.font = { bold: true };
+    attRepData.rows.forEach(x => sh.addRow([x.name || '', maskMobileShare(x.mobile), x.class || '', x.semester || '', x.total, x.p, x.a, x.l, x.t, x.pct, x.low ? 'Yes' : '']));
+    sh.columns.forEach((c, i) => { c.width = [24, 14, 14, 16, 9, 9, 9, 9, 8, 13, 12][i]; });
+    const buf = await wb.xlsx.writeBuffer();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    a.download = `attendance-${attRepData.from}-to-${attRepData.to}.xlsx`; document.body.appendChild(a); a.click(); a.remove();
+    toast('Attendance exported.', 'ok');
+  }catch(_e){ toast('Unable to export.', 'err'); }
+});
+
+// settings (the super admin may have set them; the admin can change them)
+function attRenderSettings(){
+  const st = attInfo.settings, chk = (f, label) => `<label class="att-chk"><input type="checkbox" data-sf="${f}" ${st[f] ? 'checked' : ''}> ${label}</label>`;
+  document.getElementById('att-set').innerHTML = `
+    <label class="field-label">A class is for</label>
+    <select data-sf="group_by">${[['all', 'All students of the institute'], ['class', 'By class'], ['class_semester', 'By class + semester / year']]
+      .map(([k, l]) => `<option value="${k}"${st.group_by === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
+    <label class="field-label">Low attendance below (%)</label><input type="number" min="1" max="100" data-sf="low_pct" value="${st.low_pct}">
+    <label class="field-label">What is recorded</label>
+    ${chk('rec_subject', 'Subject of each class')}${chk('rec_topic', 'Topic of each class')}${chk('rec_teacher', 'Teacher of each class')}
+    ${chk('allow_late', 'A "Late" mark (besides Present / Absent / Leave)')}
+    ${chk('qr_enabled', 'Students can mark themselves with the QR / 6-digit code shown in class')}
+    <div class="att-err" id="att-set-err"></div>
+    <button class="btn btn-primary btn-sm" id="att-set-save" type="button" style="width:auto;">💾 Save settings</button>`;
+  document.getElementById('att-set-save').addEventListener('click', async () => {
+    const q = f => document.querySelector(`#att-set [data-sf="${f}"]`);
+    const s = { group_by: q('group_by').value, low_pct: Number(q('low_pct').value || 75), rec_subject: q('rec_subject').checked, rec_topic: q('rec_topic').checked,
+                rec_teacher: q('rec_teacher').checked, allow_late: q('allow_late').checked, qr_enabled: q('qr_enabled').checked };
+    try{
+      const r = await rpc('admin_att_settings_save', { ...adminCreds(), p_settings: s });
+      if (r && r.ok){ toast('Attendance settings saved.', 'ok'); await attCheckMenu(); attRenderNew(); attRenderSettings(); }
+      else document.getElementById('att-set-err').textContent = (r && r.error) || 'Unable to save.';
+    }catch(_e){ document.getElementById('att-set-err').textContent = 'Connection error.'; }
+  });
+}
+document.getElementById('menu-attendance').addEventListener('click', openAttendance);
 
 document.getElementById('menu-feedback').addEventListener('click', loadFeedback);
 document.getElementById('menu-challenge').addEventListener('click', openChallengeSection);
