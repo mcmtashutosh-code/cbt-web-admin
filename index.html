@@ -15,7 +15,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EjoJeGxkBZFobvF/08LqJBbflcdnfubxO/i/NW7xfZg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bqKpgIwW62JaKO7LLA7ssR37BI1uppKzZCodHlbnA88='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Admin Dashboard — Dhyeodaya</title>
 <link rel="manifest" href="manifest-admin.json">
@@ -250,6 +250,8 @@
   .att-groups{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 6px;}
   .att-groups label{display:flex; align-items:center; gap:6px; font-size:12.5px; border:1px solid var(--line-soft); border-radius:8px; padding:5px 9px; cursor:pointer; background:var(--field);}
   .att-groups input{width:auto; margin:0;}
+  .att-groups label.att-all{border-color:#16a085; background:rgba(22,160,133,.12); flex-basis:100%;}
+  .att-or{flex-basis:100%; font-size:11.5px; color:var(--text-dim); margin-top:4px;}
   .att-err{color:#ff8a7d; font-size:12.5px; min-height:16px; margin:4px 0;}
   .att-cls{border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:var(--card); cursor:pointer;}
   .att-cls:hover{border-color:var(--accent);}
@@ -1679,10 +1681,10 @@ function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace
 /* ---------------- NEW VERSION CHECK ----------------
    "Refresh" reloads data only. When a new file is uploaded to GitHub, this
    notices it (by APP_VERSION) and offers to load the new version. */
-const APP_VERSION = '2026-12-02.1';
+const APP_VERSION = '2026-12-02.2';
 /* What's new: shown in the update banner, and once after the app updates. Newest first, keep a few.
    Add an entry here with every new APP_VERSION. */
-const APP_NOTES = /*NOTES*/[{"v": "2026-12-02.1", "date": "2 Dec 2026", "items": ["New 🗓 Attendance (when switched on for your institute): create a class, mark Present / Absent / Leave, open QR / code check-in for students, and see a report with Excel export."]},{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["Student records: topic analysis for each student (subject → topics, Strong / Average / Weak) and for the whole class, showing which topics have weak students and who they are, with Excel export."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Live test results now show each student's percentile (in the list, the PDF merit list, the Excel export and old exams), plus the highest and average percentile. Only submitted students are counted; equal marks get the same percentile."]},{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
+const APP_NOTES = /*NOTES*/[{"v": "2026-12-02.2", "date": "2 Dec 2026", "items": ["Attendance: new class can be for All students of the institute, or for chosen classes. Classes written in capital or small letters (BCA / Bca / bca) now show as one."]},{"v": "2026-12-02.1", "date": "2 Dec 2026", "items": ["New 🗓 Attendance (when switched on for your institute): create a class, mark Present / Absent / Leave, open QR / code check-in for students, and see a report with Excel export."]},{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["Student records: topic analysis for each student (subject → topics, Strong / Average / Weak) and for the whole class, showing which topics have weak students and who they are, with Excel export."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Live test results now show each student's percentile (in the list, the PDF merit list, the Excel export and old exams), plus the highest and average percentile. Only submitted students are counted; equal marks get the same percentile."]},{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
 const WN_KEY = 'dy_seen_version_admin';
 let updNewNotes = [];
 function wnParse(text){
@@ -2939,12 +2941,13 @@ function attGroupsText(groups){
 // the class / semester groups as the settings want them (merged by class when "By class")
 function attGroupOptions(){
   const by = attInfo.settings.group_by, out = new Map();
+  const norm = v => String(v || '').trim().toLowerCase();
   (attInfo.groups || []).forEach(g => {
-    const key = by === 'class' ? (g.class || '') : (g.class || '') + '|' + (g.semester || '');
+    const key = by === 'class' ? norm(g.class) : norm(g.class) + '|' + norm(g.semester);
     const cur = out.get(key) || { class: g.class || '', semester: by === 'class' ? '' : (g.semester || ''), students: 0 };
     cur.students += g.students; out.set(key, cur);
   });
-  return [...out.values()];
+  return [...out.values()].sort((a, b) => b.students - a.students || attGroupLabel(a, by).localeCompare(attGroupLabel(b, by)));
 }
 
 async function attCheckMenu(){
@@ -2989,16 +2992,21 @@ function attRenderNew(){
   const box = document.getElementById('att-groups');
   if (st.group_by === 'all'){ box.innerHTML = `<span style="font-size:13px;">All students of the institute (${attInfo.students})</span>`; return; }
   const opts = attGroupOptions();
-  box.innerHTML = opts.length ? opts.map((g, i) => `<label><input type="checkbox" data-gi="${i}"> ${esc(attGroupLabel(g, st.group_by))} <span style="color:var(--text-dim);">(${g.students})</span></label>`).join('')
-                              : '<span style="font-size:13px;">No students yet.</span>';
+  box.innerHTML = `<label class="att-all"><input type="checkbox" id="att-g-all"> <b>All students</b> <span style="color:var(--text-dim);">(${attInfo.students})</span></label>`
+    + (opts.length ? `<div class="att-or">or choose classes:</div>` + opts.map((g, i) => `<label><input type="checkbox" data-gi="${i}"> ${esc(attGroupLabel(g, st.group_by))} <span style="color:var(--text-dim);">(${g.students})</span></label>`).join('')
+                   : '');
+  document.getElementById('att-g-all').addEventListener('change', (e) => {
+    box.querySelectorAll('input[data-gi]').forEach(x => { x.disabled = e.target.checked; if (e.target.checked) x.checked = false; x.parentElement.style.opacity = e.target.checked ? .45 : 1; });
+  });
 }
 document.getElementById('att-create').addEventListener('click', async () => {
   const err = document.getElementById('att-new-err'); err.textContent = '';
   const st = attInfo.settings, opts = attGroupOptions();
-  const groups = st.group_by === 'all' ? [] : [...document.querySelectorAll('#att-groups input:checked')].map(x => {
+  const all = st.group_by === 'all' || (document.getElementById('att-g-all') || {}).checked;
+  const groups = all ? [] : [...document.querySelectorAll('#att-groups input[data-gi]:checked')].map(x => {
     const g = opts[+x.dataset.gi]; return st.group_by === 'class' ? { class: g.class } : { class: g.class, semester: g.semester };
   });
-  if (st.group_by !== 'all' && !groups.length){ err.textContent = 'Tick at least one class.'; return; }
+  if (!all && !groups.length){ err.textContent = 'Tick "All students" or at least one class.'; return; }
   const title = document.getElementById('att-title').value.trim();
   if (!title){ err.textContent = 'Write a title for the class.'; return; }
   const btn = document.getElementById('att-create'); btn.disabled = true;
@@ -3010,6 +3018,7 @@ document.getElementById('att-create').addEventListener('click', async () => {
       toast(`Class created for ${r.students} student${r.students === 1 ? '' : 's'}.`, 'ok');
       document.getElementById('att-title').value = ''; document.getElementById('att-topic').value = '';
       document.getElementById('att-new').open = false;
+      attRenderNew();                                   // fresh form (nothing ticked) for the next class
       attOpen(r.id);
     } else err.textContent = (r && r.error) || 'Unable to create the class.';
   }catch(_e){ err.textContent = 'Connection error.'; }
