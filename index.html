@@ -15,7 +15,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RmXuiiwSOqbCIoyJuBiXqIih6DkuAhLad8HQRhrqe/M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6y8VSbkzNVSgBD/6/C3Uf5m/2ZgkTMjfAVF6w6cHsqI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Admin Dashboard — Dhyeodaya</title>
 <link rel="manifest" href="manifest-admin.json">
@@ -813,6 +813,9 @@
 
     <!-- OVERALL -->
     <div class="ctab-panel" id="cpanel-overall">
+      <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+        <button class="btn btn-ghost btn-sm" id="ch-overall-pdf" type="button" style="width:auto;">📄 Download PDF — all students</button>
+      </div>
       <div id="ch-overall-list" style="margin-bottom:22px;"><div class="spin"></div></div>
     </div>
   </div>
@@ -1789,10 +1792,10 @@ function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace
 /* ---------------- NEW VERSION CHECK ----------------
    "Refresh" reloads data only. When a new file is uploaded to GitHub, this
    notices it (by APP_VERSION) and offers to load the new version. */
-const APP_VERSION = '2026-12-08.1';
+const APP_VERSION = '2026-12-09.1';
 /* What's new: shown in the update banner, and once after the app updates. Newest first, keep a few.
    Add an entry here with every new APP_VERSION. */
-const APP_NOTES = /*NOTES*/[{"v": "2026-12-08.1", "date": "8 Dec 2026", "items": ["If your institute’s Dhyeodaya service is paused or its plan has ended, the panel now shows a clear notice with support contacts instead of a sign-in error. All data is kept."]},{"v": "2026-12-02.3", "date": "2 Dec 2026", "items": ["New 📊 Polls & feedback: ask students about a class (ready templates such as Class feedback and Difficult topics), make it compulsory while it runs, see the answers as graphs, and after closing show the result graphs to students (totals only). Anonymous by default."]},{"v": "2026-12-02.2", "date": "2 Dec 2026", "items": ["Attendance: new class can be for All students of the institute, or for chosen classes. Classes written in capital or small letters (BCA / Bca / bca) now show as one."]},{"v": "2026-12-02.1", "date": "2 Dec 2026", "items": ["New 🗓 Attendance (when switched on for your institute): create a class, mark Present / Absent / Leave, open QR / code check-in for students, and see a report with Excel export."]},{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["Student records: topic analysis for each student (subject → topics, Strong / Average / Weak) and for the whole class, showing which topics have weak students and who they are, with Excel export."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Live test results now show each student's percentile (in the list, the PDF merit list, the Excel export and old exams), plus the highest and average percentile. Only submitted students are counted; equal marks get the same percentile."]},{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
+const APP_NOTES = /*NOTES*/[{"v": "2026-12-09.1", "date": "9 Dec 2026", "items": ["Daily challenge › Overall: new “Download PDF — all students” with every student’s total points and, for each topic, right and wrong answers and points gained (+) and lost (−)."]},{"v": "2026-12-08.1", "date": "8 Dec 2026", "items": ["If your institute’s Dhyeodaya service is paused or its plan has ended, the panel now shows a clear notice with support contacts instead of a sign-in error. All data is kept."]},{"v": "2026-12-02.3", "date": "2 Dec 2026", "items": ["New 📊 Polls & feedback: ask students about a class (ready templates such as Class feedback and Difficult topics), make it compulsory while it runs, see the answers as graphs, and after closing show the result graphs to students (totals only). Anonymous by default."]},{"v": "2026-12-02.2", "date": "2 Dec 2026", "items": ["Attendance: new class can be for All students of the institute, or for chosen classes. Classes written in capital or small letters (BCA / Bca / bca) now show as one."]},{"v": "2026-12-02.1", "date": "2 Dec 2026", "items": ["New 🗓 Attendance (when switched on for your institute): create a class, mark Present / Absent / Leave, open QR / code check-in for students, and see a report with Excel export."]},{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["Student records: topic analysis for each student (subject → topics, Strong / Average / Weak) and for the whole class, showing which topics have weak students and who they are, with Excel export."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Live test results now show each student's percentile (in the list, the PDF merit list, the Excel export and old exams), plus the highest and average percentile. Only submitted students are counted; equal marks get the same percentile."]},{"v": "2026-11-12.6", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Resetting the challenge leaderboard now asks for your admin password to confirm."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Daily challenge: reset today's or the overall leaderboard (or both) when you start a new challenge, with an optional notice to all students. The last reset can be undone."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra and New Year added. The tap effect now works on every button and link, and keeps working after you close the greeting."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["Festival greeting for institute admins can now be different from the students' greeting."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings in the admin panel too: crackers on Diwali, colours on Holi, and a burst on every button while the platform has them on."]},{"v": "2026-11-06.9", "date": "6 Nov 2026", "items": ["Small fixes."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Reports are saved as PDF under the institute's name and the period (for example: Sunrise Academy - Institute Report - 01 Oct 2026 to 31 Oct 2026)."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["New 'Institute report': a complete report for any period (students, exams, toppers, tests, practice, challenge, reach) to print or save as PDF."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["Student records: see how many accounts were deleted, when, and whether by the student or an admin."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Student records: delete a student's account completely on request (the student can also do it from their profile)."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of the panel (share it with students and parents)."]},{"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the panel is updated."]}, {"v": "2026-11-06.1", "date": "6 Nov 2026", "items": ["Security update: the panel only runs its own code; the Excel library is now served from this site.", "Students' practice and mock tests now load only the chosen topics (faster, less data)."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Today's challenge: set negative marking for a wrong answer (off, or -1 to -5 points)."]}, {"v": "2026-11-02.1", "date": "2 Nov 2026", "items": ["Live exam result PDF: 'Time taken' column instead of 'Submitted (IST)'."]}]/*END*/;
 const WN_KEY = 'dy_seen_version_admin';
 let updNewNotes = [];
 function wnParse(text){
@@ -5083,6 +5086,93 @@ async function loadOverallLeaderboard(){
   }
 }
 
+
+/* ---- Overall challenge report: every student, total points, right / wrong and + / − per topic (PDF) ---- */
+document.getElementById('ch-overall-pdf').addEventListener('click', async (e) => {
+  const btn = e.currentTarget; btn.disabled = true; const label = btn.textContent; btn.textContent = 'Preparing…';
+  try{
+    const r = await rpc('admin_challenge_overall_report', { p_admin_id: admin.adminId, p_admin_pass: admin.adminPass });
+    if (!r || !r.ok){ toast(r && r.error === 'unauthorized' ? 'Session expired. Please sign in again.' : 'Unable to prepare the report. If you just updated, run 091_challenge_topic_stats.sql in Supabase.', 'err'); return; }
+    if (!r.students.length){ toast('No student has answered a challenge in the current leaderboard yet.', 'err'); return; }
+    chOverallPdf(r);
+  }catch(_e){ toast('Unable to prepare the report. If you just updated, run 091_challenge_topic_stats.sql in Supabase.', 'err'); }
+  finally{ btn.disabled = false; btn.textContent = label; }
+});
+function chOverallPdf(r){
+  const topicName = t => String(t).replace(/_/g, ' ');
+  const MAXT = 6, all = r.topics || [], shown = all.slice(0, MAXT), rest = all.slice(MAXT);
+  const fmtD = d => d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '';
+  const sum = (tp, keys) => keys.reduce((a, k) => { const v = tp[k] || {}; ['c', 'w', 's', 'pos', 'neg', 'pts'].forEach(f => { a[f] += Number(v[f]) || 0; }); return a; }, { c: 0, w: 0, s: 0, pos: 0, neg: 0, pts: 0 });
+  let T = { c: 0, w: 0, s: 0, pos: 0, neg: 0 }, mismatch = false;
+  const cell = v => {
+    if (!v || !(v.c || v.w || v.s || v.pts)) return '<td class="c muted">—</td>';
+    if ((v.pos - v.neg) !== v.pts) mismatch = true;
+    return `<td class="c"><span class="g">✔ ${v.c}</span> <span class="r">✘ ${v.w}</span>${v.s ? ` <span class="muted">– ${v.s}</span>` : ''}
+      <div class="pts"><span class="g">+${v.pos}</span> <span class="r">−${v.neg}</span> = <b>${v.pts}</b></div></td>`;
+  };
+  const rows = r.students.map(st => {
+    const tp = st.topics || {}, tot = sum(tp, Object.keys(tp));
+    T.c += tot.c; T.w += tot.w; T.s += tot.s; T.pos += tot.pos; T.neg += tot.neg;
+    const acc = tot.c + tot.w ? Math.round(tot.c * 100 / (tot.c + tot.w)) + '%' : '—';
+    return `<tr><td class="c b">${st.rank}</td><td>${esc(st.name || '—')}${st.class ? `<div class="muted small">${esc([st.class, st.semester].filter(Boolean).join(' · '))}</div>` : ''}</td>
+      <td class="c mono">${esc(maskMobileShare(st.mobile))}</td><td class="c">${st.done}</td>
+      ${shown.map(t => cell(tp[t] ? { ...tp[t] } : null)).join('')}
+      ${rest.length ? cell(sum(tp, rest)) : ''}
+      <td class="c"><span class="g">${tot.c}</span> / <span class="r">${tot.w}</span><div class="muted small">${acc} right</div></td>
+      <td class="c"><span class="g">+${tot.pos}</span> <span class="r">−${tot.neg}</span></td>
+      <td class="c b big">${st.points}</td></tr>`;
+  }).join('');
+  const inst = r.institute || 'Institute';
+  const gen = new Date(r.generated_at || Date.now()).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+  const period = r.season_started_at ? `Leaderboard since ${fmtD(r.season_started_at)}` : 'Leaderboard since the start';
+  const tile = (k, v, cls) => `<div class="tile"><span>${k}</span><b class="${cls || ''}">${v}</b></div>`;
+  const notes = [
+    `Points for a right answer depend on speed (+1 to +5); a wrong answer costs ${Number(r.wrong_penalty) ? '−' + r.wrong_penalty + ' point' + (Number(r.wrong_penalty) > 1 ? 's' : '') : 'the penalty set on that question'}; a question left unanswered scores 0.`,
+    'In each topic: ✔ right · ✘ wrong · – not answered; then points gained (+), points lost (−) and the net points of the topic.',
+    'Rank: higher points first; equal points — fewer challenges first, then less time taken.',
+    mismatch && r.tracked_since ? `Right / wrong counts are recorded from ${fmtD(r.tracked_since)}; net topic points and total points cover the whole leaderboard period, so for some students the two may differ.` : '',
+    'Mobile numbers are partly hidden for privacy.'
+  ].filter(Boolean);
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(inst)} — Daily Challenge Overall Report — ${esc(fmtD(r.generated_at || new Date()))}</title>
+    <style>
+      @page { size: A4 landscape; margin: 10mm 10mm; }
+      body { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; color: #1b2a41; margin: 0; }
+      h1 { font-size: 21px; margin: 0; text-align: center; }
+      .meta { text-align: center; font-size: 11.5px; color: #4a5568; margin: 4px 0 10px; }
+      .tiles { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid #c9d2df; border-radius: 4px; margin-bottom: 12px; }
+      .tile { text-align: center; padding: 5px 4px 6px; border-right: 1px solid #dfe5ee; } .tile:last-child { border-right: 0; }
+      .tile span { display: block; font-size: 10px; color: #5a6878; border-bottom: 1px solid #e6ebf2; padding-bottom: 3px; margin-bottom: 4px; }
+      .tile b { font-size: 16px; }
+      table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+      th { background: #1b2a41; color: #fff; padding: 6px 4px; font-size: 10px; border: 1px solid #1b2a41; }
+      td { padding: 4px 5px; border: 1px solid #d6dde8; vertical-align: middle; }
+      tbody tr:nth-child(even) td { background: #f4f7fb; }
+      thead { display: table-header-group; } tr { page-break-inside: avoid; }
+      .c { text-align: center; } .b { font-weight: bold; } .big { font-size: 13px; } .small { font-size: 9px; }
+      .mono { font-family: 'Courier New', monospace; } .muted { color: #8090a3; }
+      .g { color: #1e8449; font-weight: 600; } .r { color: #c0392b; font-weight: 600; }
+      .pts { font-size: 9.5px; color: #4a5568; margin-top: 1px; }
+      .foot { margin-top: 10px; font-size: 9.5px; color: #6b7686; line-height: 1.6; }
+    </style></head><body>
+      <h1>Daily Challenge — Overall Report</h1>
+      <div class="meta">${esc(inst)} &nbsp;|&nbsp; ${esc(period)} &nbsp;|&nbsp; ${r.students.length} students &nbsp;|&nbsp; Generated ${esc(gen)}</div>
+      <div class="tiles">
+        ${tile('Students', r.students.length)}${tile('Answers', T.c + T.w + T.s)}${tile('Right', T.c, 'g')}${tile('Wrong', T.w, 'r')}
+        ${tile('Accuracy', T.c + T.w ? Math.round(T.c * 1000 / (T.c + T.w)) / 10 + '%' : '—')}${tile('Points gained', '+' + T.pos, 'g')}${tile('Points lost', '−' + T.neg, 'r')}
+      </div>
+      <table><thead><tr><th>Rank</th><th style="text-align:left">Name</th><th>Mobile</th><th>Chal-<br>lenges</th>
+        ${shown.map(t => `<th>${esc(topicName(t))}</th>`).join('')}${rest.length ? `<th>Other topics (${rest.length})</th>` : ''}
+        <th>Right / Wrong</th><th>+ / −</th><th>Total<br>points</th></tr></thead>
+        <tbody>${rows}</tbody></table>
+      <div class="foot">${notes.map(esc).join('<br>')}<br>Generated from the ${esc(inst)} admin panel · Dhyeodaya.</div>
+    </body></html>`;
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'position:fixed; right:0; bottom:0; width:0; height:0; border:0; visibility:hidden;';
+  document.body.appendChild(frame);
+  const doc = frame.contentWindow.document; doc.open(); doc.write(html); doc.close();
+  setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); setTimeout(() => frame.remove(), 60000); }, 300);
+  toast('Choose "Save as PDF" in the print dialog (Landscape).', 'ok');
+}
 /* ---------------- RESULTS & PRACTICE SESSIONS ---------------- */
 let examConfig = { marks_correct: 1, passing_type: 'Percentage', passing_value: 33.0 };
 
